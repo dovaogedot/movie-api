@@ -1,0 +1,34 @@
+@baseurl = http://localhost:8080/genres
+
+
+POST {{baseurl}}
+Content-Type: application/json
+
+{
+    "name": "Drama"
+}
+###
+
+
+GET {{baseurl}}
+###
+
+
+GET {{baseurl}}/6
+###
+
+
+PATCH {{baseurl}}
+###
+
+
+PATCH {{baseurl}}/1
+Content-Type: application/json
+
+{
+   "name": "Drama"
+}
+###
+
+
+DELETE {{baseurl}}/7
