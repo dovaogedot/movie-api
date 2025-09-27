@@ -1,6 +1,6 @@
 package com.dovaogedot.kmdb.exceptions;
 
-public class DeletionOfExistingRelationshipException extends Throwable {
+public class DeletionOfExistingRelationshipException extends RuntimeException {
     private final String fieldName;
     
     public DeletionOfExistingRelationshipException(String fieldName) {

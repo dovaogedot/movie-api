@@ -1,9 +1,8 @@
 package com.dovaogedot.kmdb.repositories;
 
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.dovaogedot.kmdb.data.Actor;
+import com.dovaogedot.kmdb.model.Actor;
 
 @Repository
-public interface ActorRepository extends JpaRepository<Actor, Long> {}
+public interface ActorRepository extends KmdbRepository<Actor> {}

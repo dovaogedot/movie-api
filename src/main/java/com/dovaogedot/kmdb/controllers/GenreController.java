@@ -8,11 +8,10 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-import com.dovaogedot.kmdb.data.Genre;
-import com.dovaogedot.kmdb.dto.GenreDto;
-import com.dovaogedot.kmdb.exceptions.ConflictingResourceException;
-import com.dovaogedot.kmdb.exceptions.DeletionOfExistingRelationshipException;
-import com.dovaogedot.kmdb.exceptions.ResourceNotFoundException;
+import com.dovaogedot.kmdb.dto.GenreMapper;
+import com.dovaogedot.kmdb.dto.GenrePayload;
+import com.dovaogedot.kmdb.dto.GenreProjection;
+import com.dovaogedot.kmdb.model.Genre;
 import com.dovaogedot.kmdb.services.GenreService;
 
 import jakarta.validation.Valid;
@@ -27,11 +26,11 @@ public class GenreController {
 
     /**
      * POST /genres
-     * @throws ConflictingResourceException 
      */
     @PostMapping
-    public ResponseEntity<Void> postGenre(@RequestBody @Valid GenreDto genreDto) throws ConflictingResourceException {
-        var savedGenre = genreService.createGenre(genreDto.name);
+    public ResponseEntity<Void> postGenre(@RequestBody @Valid GenrePayload genreDto) {
+        var genre = GenreMapper.INSTANCE.toEntity(genreDto);
+        var savedGenre = genreService.createGenre(genre);
 
         var location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
@@ -46,43 +45,43 @@ public class GenreController {
      * GET /genres
      */
     @GetMapping
-    public ResponseEntity<List<Genre>> getGenres() {
-        return ResponseEntity.ok(genreService.getAllGenres());
+    public ResponseEntity<List<GenreProjection>> getGenres() {
+        var genres = genreService.getAllGenres().stream()
+                .map(GenreMapper.INSTANCE::toProjection)
+                .toList();
+
+        return ResponseEntity.ok(genres);
     }
 
     /**
      * GET /genres/{id}
-     * @throws ResourceNotFoundException 
      */
     @GetMapping(path = "/{id}")
-    public ResponseEntity<Genre> getGenre(@PathVariable long id) throws ResourceNotFoundException {
-        return ResponseEntity.ok(genreService.getGenreById(id));
+    public ResponseEntity<GenreProjection> getGenre(@PathVariable long id) {
+        var genre = genreService.getGenreById(id);
+        var proj = GenreMapper.INSTANCE.toProjection(genre);
+
+        return ResponseEntity.ok(proj);
     }
 
     /**
      * PATCH /genres/{id}
-     * @throws ResourceNotFoundException 
-     * @throws ConflictingResourceException 
      */
     @PatchMapping(path = "/{id}")
-    public ResponseEntity<Genre> patchGenre(
-            @PathVariable long id,
-            @RequestBody GenreDto genreUpdates) throws ResourceNotFoundException, ConflictingResourceException {
+    public ResponseEntity<Genre> patchGenre(@PathVariable long id, @RequestBody GenrePayload genreUpdates) {
+        var updates = GenreMapper.INSTANCE.toEntity(genreUpdates);
+        genreService.updateGenre(id, updates);
 
-        genreService.updateGenre(id, genreUpdates);
         return ResponseEntity.noContent().build();
     }
 
     /**
      * DELETE /genres/{id}
-     * @throws ResourceNotFoundException 
-     * @throws DeletionOfExistingRelationshipException 
      */
     @DeleteMapping(path = "/{id}")
-    public ResponseEntity<Void> deleteGenre(@PathVariable long id) 
-            throws ResourceNotFoundException, DeletionOfExistingRelationshipException {
-                
+    public ResponseEntity<Void> deleteGenre(@PathVariable long id) {
         genreService.deleteGenre(id);
+                
         return ResponseEntity.noContent().build();
     }
 }

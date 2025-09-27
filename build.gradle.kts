@@ -19,6 +19,7 @@ repositories {
 }
 
 dependencies {
+    // Live reload
     developmentOnly("org.springframework.boot:spring-boot-devtools")
 
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
@@ -30,7 +31,19 @@ dependencies {
 
     // Hibernate dialects (needed for SQLiteDialect)
     implementation("org.hibernate.orm:hibernate-community-dialects:6.6.29.Final")
-    
+
+    // Lombok
+ 	compileOnly("org.projectlombok:lombok:1.18.42")
+	annotationProcessor("org.projectlombok:lombok:1.18.42")
+	
+	testCompileOnly("org.projectlombok:lombok:1.18.42")
+	testAnnotationProcessor("org.projectlombok:lombok:1.18.42")   
+
+    // MapStruct
+    implementation("org.mapstruct:mapstruct:1.6.3")
+    annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
+
+    // Test
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }

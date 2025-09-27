@@ -1,5 +1,6 @@
-package com.dovaogedot.kmdb.data;
+package com.dovaogedot.kmdb.model;
 
+import java.util.HashSet;
 import java.util.Set;
 
 import org.hibernate.annotations.ManyToAny;
@@ -14,23 +15,34 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
+import lombok.Getter;
+import lombok.Setter;
+
+
 @Entity
 public class Movie {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Getter
     private long id;
 
     // fields
 
     @NotEmpty
+    @Getter
+    @Setter
     private String title;
 
     @NotNull
     @Positive
+    @Getter
+    @Setter
     private int releaseYear;
 
     @NotNull
     @Positive
+    @Getter
+    @Setter
     private int duration;
 
     // relations
@@ -41,7 +53,8 @@ public class Movie {
         joinColumns = @JoinColumn(name = "movie_id"),
         inverseJoinColumns = @JoinColumn(name = "genre_id")
     )
-    private Set<Genre> genres;
+    @Getter
+    private Set<Genre> genres = new HashSet<>();
 
     @ManyToAny
     @JoinTable(
@@ -49,19 +62,6 @@ public class Movie {
         joinColumns = @JoinColumn(name = "movie_id"),
         inverseJoinColumns = @JoinColumn(name = "actor_id")
     )
-    private Set<Actor> actors;
-
-    // accessors
-
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-
-    public int getReleaseYear() { return releaseYear; }
-    public void setReleaseYear(int releaseYear) { this.releaseYear = releaseYear; }
-
-    public int getDuration() { return duration; }
-    public void setDuration(int duration) { this.duration = duration; }
-
-    public Set<Genre> getGenres() { return genres; }
-    public Set<Actor> getActors() { return actors; }
+    @Getter
+    private Set<Actor> actors = new HashSet<>();
 }

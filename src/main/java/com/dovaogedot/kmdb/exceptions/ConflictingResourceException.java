@@ -1,6 +1,6 @@
 package com.dovaogedot.kmdb.exceptions;
 
-public class ConflictingResourceException extends Throwable {
+public class ConflictingResourceException extends RuntimeException {
     private final long otherResourceId;
     private final String conflictReason;
     

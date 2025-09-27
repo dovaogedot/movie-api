@@ -1,0 +1,36 @@
+@baseurl = http://localhost:8080/movies
+
+
+POST {{baseurl}}
+Content-Type: application/json
+
+{
+    "title": "Interstellar",
+    "releaseYear": 2014,
+    "duration": 169
+}
+###
+
+
+GET {{baseurl}}
+###
+
+
+GET {{baseurl}}/6
+###
+
+
+PATCH {{baseurl}}
+###
+
+
+PATCH {{baseurl}}/1
+Content-Type: application/json
+
+{
+   "name": "Anime"
+}
+###
+
+
+DELETE {{baseurl}}/7
