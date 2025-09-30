@@ -4,7 +4,9 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
+
 public class MoviePayload {
+    
     @NotEmpty
     public String title;
 
@@ -15,4 +17,5 @@ public class MoviePayload {
     @NotNull
     @Positive
     public Integer duration;
+
 }

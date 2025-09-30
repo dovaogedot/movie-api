@@ -12,9 +12,17 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import jakarta.validation.ConstraintViolationException;
 
+
+/**
+ * Handles validation errors
+ */
 @RestControllerAdvice
 public class ValidationErrorHandler {
     
+    /**
+     * Handles {@link ConstraintViolationException} when managing entities 
+     * and {@link MethodArgumentNotValidException} when processing requests
+     */
     @ExceptionHandler({
         ConstraintViolationException.class,
         MethodArgumentNotValidException.class
@@ -26,24 +34,44 @@ public class ValidationErrorHandler {
         return response;
     }
 
-
+    /**
+     * Explanation why validation failed
+     * 
+     * @param property the name of property or field which caused validation error
+     * @param received the invalid state received
+     * @param reason why the received state is not valid
+     */
     record ConstraintViolationDetail(
             String property,
             Object received,
             String reason) {
     }
     
-
+    /**
+     * Creates 409 response with list of validation error details
+     * 
+     * @param errors list of validation errors to include in body
+     * @return response
+     */
     private ResponseEntity<String> createResponse(List<ConstraintViolationDetail> errors) {
         var problem = ProblemDetail.forStatusAndDetail(
-            HttpStatus.BAD_REQUEST,
+            HttpStatus.UNPROCESSABLE_ENTITY,
             "Object validation failed. See 'violations' for more details");
         problem.setProperty("violations", errors);
 
         return ResponseEntity.of(problem).build();
     }
 
-
+    /**
+     * Processes exception to retrieve list of all validation errors
+     * 
+     * @param exception exception containing validation errors
+     * @return list of error details
+     * 
+     * @implNote handles only {@link ConstraintViolationException} and {@link MethodArgumentNotValidException}
+     * 
+     * @throws IllegalArgumentException if unsupported exception type was given
+     */
     private List<ConstraintViolationDetail> createConstraintViolationDetails(Exception exception) {
         return switch (exception) {
 
@@ -76,4 +104,5 @@ public class ValidationErrorHandler {
                 throw new IllegalArgumentException("Unexpected exception type: " + exception.getClass().getName());
         };
     }
+
 }

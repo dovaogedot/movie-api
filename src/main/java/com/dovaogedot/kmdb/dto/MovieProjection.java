@@ -1,6 +1,7 @@
 package com.dovaogedot.kmdb.dto;
 
-public class MovieProjection extends MoviePayload {
+
+public class MovieProjection {
     public Long id;
     public String title;
     public Integer releaseYear;

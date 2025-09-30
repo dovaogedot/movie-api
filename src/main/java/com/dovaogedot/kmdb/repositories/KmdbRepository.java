@@ -6,9 +6,13 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.NoRepositoryBean;
 
 import com.dovaogedot.kmdb.exceptions.ResourceNotFoundException;
+import com.dovaogedot.kmdb.model.KmdbEntity;
 
+/**
+ * Base CRUD repository for KMDB
+ */
 @NoRepositoryBean
-public interface KmdbRepository<T> extends JpaRepository<T, Long> {
+public interface KmdbRepository<T extends KmdbEntity> extends JpaRepository<T, Long> {
 
     /**
      * Unlike {@link JpaRepository#findAllById}, throws {@link ResourceNotFoundException} 
@@ -23,4 +27,5 @@ public interface KmdbRepository<T> extends JpaRepository<T, Long> {
                 .map(o -> o.orElseThrow(ResourceNotFoundException::new))
                 .toList();
     }
+
 }

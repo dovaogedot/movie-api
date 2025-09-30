@@ -1,9 +1,10 @@
 package com.dovaogedot.kmdb.dto;
 
-import java.util.Date;
+import java.time.LocalDate;
+
 
 public class ActorProjection {
     public Long id;
     public String name;
-    public Date birthDate;
+    public LocalDate birthDate;
 }

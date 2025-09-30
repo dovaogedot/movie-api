@@ -18,6 +18,10 @@ GET {{baseurl}}/6
 ###
 
 
+GET {{baseurl}}/7/movies
+###
+
+
 PATCH {{baseurl}}
 ###
 
@@ -31,4 +35,4 @@ Content-Type: application/json
 ###
 
 
-DELETE {{baseurl}}/7
+DELETE {{baseurl}}/2

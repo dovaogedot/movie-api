@@ -1,90 +1,67 @@
 package com.dovaogedot.kmdb.services;
 
-import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.dovaogedot.kmdb.dto.GenreMapper;
-import com.dovaogedot.kmdb.dto.GenrePayload;
-import com.dovaogedot.kmdb.dto.GenreProjection;
 import com.dovaogedot.kmdb.repositories.GenreRepository;
 
-import jakarta.transaction.Transactional;
-
+import com.dovaogedot.kmdb.mapping.GenreMapper;
 import com.dovaogedot.kmdb.exceptions.ConflictingResourceException;
-import com.dovaogedot.kmdb.exceptions.DeletionOfExistingRelationshipException;
 import com.dovaogedot.kmdb.exceptions.ResourceNotFoundException;
 import com.dovaogedot.kmdb.model.Genre;
-import com.dovaogedot.kmdb.model.Movie;
 
+/**
+ * Service for managing {@link Genre} entities
+ */
 @Service
-public class GenreService {
+public class GenreService extends KmdbService<Genre, GenreRepository, GenreMapper> {
 
-    @Autowired
-    private GenreRepository genreRepository;
+    public GenreService(GenreRepository repository, GenreMapper mapper) {
+        super(repository, mapper);
+    }
 
-
-    public Genre createGenre(Genre genre) {
-        var conflictingEntity = genreRepository.findByName(genre.getName());
+    /**
+     * Saves genre
+     * 
+     * @param genre genre to save
+     * @return saved genre
+     * 
+     * @throws ConflictingResourceException if genre with same name already exists
+     */
+    @Override
+    public Genre create(Genre genre) {
+        var conflictingEntity = repository.findByName(genre.getName());
 
         if (conflictingEntity.isPresent()) {
             var id = conflictingEntity.get().getId();
             throw new ConflictingResourceException(id, "Genre with this name already exists");
         }
 
-        return genreRepository.save(genre);
+        return super.create(genre);
     }
 
-
-    public List<Genre> getAllGenres() {
-        return genreRepository.findAll();
-    }
-
-
-    public Genre getGenreById(long id) {
-        return genreRepository.findById(id)
-                .orElseThrow(ResourceNotFoundException::new);
-    }
-
-
-    public List<Movie> getMoviesByGenreId(long id) {
-        return genreRepository.findById(id)
-                .map(x -> List.copyOf(x.getMovies()))
-                .orElse(List.of());
-    }
-
-
-    @Transactional
-    public Genre updateGenre(long genreId, Genre updates) {
-        var genre = genreRepository.findById(genreId)
+    /**
+     * Updates genre with given id
+     * 
+     * @param genreId id of the genre to update
+     * @param updates genre with desired updates
+     * @return updated genre
+     * 
+     * @throws ConflictingResourceException if genre with updated name already exists
+     */
+    @Override
+    public Genre updateById(long genreId, Genre updates) {
+        var genre = repository.findById(genreId)
                 .orElseThrow(ResourceNotFoundException::new);
 
         if (updates.getName() != null) {
-            var withSameName = genreRepository.findByName(updates.getName());
-
-            if (withSameName.isPresent()) {
-                var id = withSameName.get().getId();
-                throw new ConflictingResourceException(id, "Genre with this name already exists");
-            }
-
-            genre.setName(updates.getName());
+            repository.findByName(updates.getName())
+                    .map(Genre::getId)
+                    .ifPresent(id -> {
+                        throw new ConflictingResourceException(id, "Genre with this name already exists");
+                    });
         }
 
-        return genre;
+        return super.update(genre, updates);
     }
 
-
-    public void deleteGenre(long genreId) {
-        var genre = genreRepository.findById(genreId)
-                .orElseThrow(ResourceNotFoundException::new);
-        
-
-        if (!genre.getMovies().isEmpty()) {
-            throw new DeletionOfExistingRelationshipException("movies");
-        }
-
-        
-        genreRepository.deleteById(genreId);
-    }
 }

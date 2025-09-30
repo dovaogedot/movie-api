@@ -1,0 +1,35 @@
+@baseurl = http://localhost:8080/actors
+
+
+POST {{baseurl}}
+Content-Type: application/json
+
+{
+    "name": "Matt Damon",
+    "birthDate": "1970-10-08"
+}
+###
+
+
+GET {{baseurl}}
+###
+
+
+GET {{baseurl}}/5
+###
+
+
+GET {{baseurl}}?name=Hugh Jackman
+###
+
+
+PATCH {{baseurl}}/5
+Content-Type: application/json
+
+{
+   "name": "Matt Damon"
+}
+###
+
+
+DELETE {{baseurl}}/5
