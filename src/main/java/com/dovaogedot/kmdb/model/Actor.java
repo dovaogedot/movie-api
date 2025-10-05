@@ -5,12 +5,14 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.dovaogedot.kmdb.dto.groups.Post;
 import com.dovaogedot.kmdb.exceptions.RelationExistsException;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.PreRemove;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,14 +22,16 @@ import lombok.Setter;
 @Getter @Setter
 public class Actor extends BaseEntity<Long> {
 
-    @NotEmpty
+    @NotNull(groups = Post.class)
+    @NotBlank
     private String name;
 
-    @NotNull
+    @NotNull(groups = Post.class)
     private LocalDate birthDate;
 
     // relations
 
+    @JsonIgnore
     @ManyToMany(mappedBy = "actors")
     private final Set<Movie> movies = new HashSet<>();
 

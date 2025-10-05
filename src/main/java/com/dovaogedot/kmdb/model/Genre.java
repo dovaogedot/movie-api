@@ -4,13 +4,18 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.hibernate.annotations.NaturalId;
+
+import com.dovaogedot.kmdb.dto.groups.Post;
 import com.dovaogedot.kmdb.exceptions.RelationExistsException;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.PreRemove;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -20,16 +25,19 @@ import lombok.Setter;
 public class Genre extends BaseEntity<Long> {
 
     @Column(unique = true)
-    @NotEmpty
+    @NaturalId
+    @NotNull(groups = Post.class)
+    @NotBlank
     private String name;
 
     // relations
 
+    @JsonIgnore
     @ManyToMany(mappedBy = "genres")
     private Set<Movie> movies = new HashSet<>();
 
     //
-    
+
     @Override
     public void clearRelations() {
         movies.forEach(m -> m.getGenres().remove(this));

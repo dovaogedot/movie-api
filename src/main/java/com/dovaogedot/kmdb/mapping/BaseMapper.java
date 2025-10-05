@@ -1,8 +1,13 @@
 package com.dovaogedot.kmdb.mapping;
 
 
-public interface BaseMapper<T, Dto> {
-    T fromDto(Dto payload);
-    Dto toDto(T entity);
-    T patch(T target, Dto source);
+public interface BaseMapper<T> {
+    /**
+     * Merges two entities ignoring null values
+     * 
+     * @param target entity into which changes will come
+     * @param updates entity from which to pull changes
+     * @return merged entity
+     */
+    T patch(T target, T source);
 }

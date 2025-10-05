@@ -4,14 +4,16 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.dovaogedot.kmdb.dto.groups.Post;
 import com.dovaogedot.kmdb.exceptions.RelationExistsException;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.PreRemove;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -23,17 +25,21 @@ import lombok.Setter;
 @Getter @Setter
 public class Movie extends BaseEntity<Long> {
 
-    @NotEmpty 
+    @NotNull(groups = Post.class)
+    @NotBlank
     private String title;
 
-    @NotNull @Positive
+    @NotNull(groups = Post.class)
+    @Positive
     private int releaseYear;
 
-    @NotNull @Positive
+    @NotNull(groups = Post.class)
+    @Positive
     private int duration;
 
     // relations
 
+    @JsonIgnore
     @ManyToMany
     @JoinTable(
         name = "movie_genre",
@@ -41,6 +47,7 @@ public class Movie extends BaseEntity<Long> {
         inverseJoinColumns = @JoinColumn(name = "genre_id"))
     private Set<Genre> genres = new HashSet<>();
 
+    @JsonIgnore
     @ManyToMany
     @JoinTable(
         name = "movie_actor",

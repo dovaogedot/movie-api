@@ -4,7 +4,6 @@ import org.springframework.stereotype.Service;
 
 import com.dovaogedot.kmdb.repositories.GenreRepository;
 import com.dovaogedot.kmdb.mapping.GenreMapperImpl;
-import com.dovaogedot.kmdb.dto.GenreDTO;
 import com.dovaogedot.kmdb.exceptions.ConflictingResourceException;
 import com.dovaogedot.kmdb.model.Genre;
 
@@ -13,7 +12,7 @@ import com.dovaogedot.kmdb.model.Genre;
  * Service for managing {@link Genre} entities
  */
 @Service
-public class GenreServiceImpl extends BaseServiceImpl<Genre, Long, GenreDTO> implements GenreService {
+public class GenreServiceImpl extends BaseServiceImpl<Genre, Long> implements GenreService {
 
     private final GenreRepository repository;
 
@@ -41,7 +40,7 @@ public class GenreServiceImpl extends BaseServiceImpl<Genre, Long, GenreDTO> imp
      * @throws ConflictingResourceException if genre with updated name already exists
      */
     @Override
-    public Genre updateById(Long genreId, GenreDTO updates) {
+    public Genre updateById(Long genreId, Genre updates) {
         var genre = getById(genreId);
 
         if (updates.getName() != null) {

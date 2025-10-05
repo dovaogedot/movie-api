@@ -33,10 +33,10 @@ import com.dovaogedot.kmdb.model.BaseEntity;
 @Service
 @RequiredArgsConstructor
 @ExtensionMethod(Pipe.class)
-public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID, Dto> implements BaseService<T, ID, Dto> {
+public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements BaseService<T, ID> {
 
     private final BaseRepository<T, ID> repository;
-    private final BaseMapper<T, Dto> mapper;
+    private final BaseMapper<T> mapper;
 
     @PersistenceContext
     protected EntityManager entityManager;
@@ -80,7 +80,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID, Dto> impleme
      * @param updates entity with desired changes
      * @return updated entity
      */
-    public T update(T target, Dto updates) {
+    public T update(T target, T updates) {
         var updated = mapper.patch(target, updates);
         return save(updated);
     }
@@ -93,7 +93,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID, Dto> impleme
      * @return updated entity
      * @throws ResourceNotFoundException if no entity with given id was found
      */
-    public T updateById(ID id, Dto updates) {
+    public T updateById(ID id, T updates) {
         var entity = getById(id);
         return update(entity, updates);
     }

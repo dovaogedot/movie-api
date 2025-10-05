@@ -18,7 +18,6 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.dovaogedot.kmdb.dto.groups.Patch;
 import com.dovaogedot.kmdb.dto.groups.Post;
-import com.dovaogedot.kmdb.mapping.BaseMapper;
 import com.dovaogedot.kmdb.model.BaseEntity;
 import com.dovaogedot.kmdb.services.BaseService;
 
@@ -31,17 +30,15 @@ import lombok.RequiredArgsConstructor;
  */
 @RestController
 @RequiredArgsConstructor
-public abstract class BaseController<T extends BaseEntity<ID>, ID, Dto> {
+public abstract class BaseController<T extends BaseEntity<ID>, ID> {
 
-    private final BaseService<T, ID, Dto> service;
-    private final BaseMapper<T, Dto> mapper;
+    private final BaseService<T, ID> service;
 
     /**
      * POST /[entity]
      */
     @PostMapping
-    public ResponseEntity<Void> post(@RequestBody @Validated(value = Post.class) Dto dto) {
-        var entity = mapper.fromDto(dto);
+    public ResponseEntity<Void> post(@RequestBody @Validated(value = Post.class) T entity) {
         var saved = service.save(entity);
 
         var location = ServletUriComponentsBuilder
@@ -57,23 +54,16 @@ public abstract class BaseController<T extends BaseEntity<ID>, ID, Dto> {
      * GET /[entity]
      */
     @GetMapping
-    public List<Dto> get() {
-        var entities = service.getAll().stream()
-                .map(mapper::toDto)
-                .toList();
-
-        return entities;
+    public List<T> get() {
+        return service.getAll();
     }
 
     /**
      * GET /[entity]/{id}
      */
     @GetMapping("/{id}")
-    public Dto get(@PathVariable ID id) {
-        var entity = service.getById(id);
-        Dto dto = mapper.toDto(entity);
-
-        return dto;
+    public T get(@PathVariable ID id) {
+        return service.getById(id);
     }
 
     /**
@@ -81,8 +71,8 @@ public abstract class BaseController<T extends BaseEntity<ID>, ID, Dto> {
      */
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void patch(@PathVariable ID id, @RequestBody @Validated(value = {Default.class, Patch.class}) Dto entityUpdates) {
-        service.updateById(id, entityUpdates);
+    public void patch(@PathVariable ID id, @RequestBody @Validated(value = {Default.class, Patch.class}) T entity) {
+        service.updateById(id, entity);
     }
 
     /**

@@ -30,7 +30,7 @@ DELETE {{baseurl}}/7
 
 
 
-GET {{baseurl}}?genreId=8
+GET {{baseurl}}?genreId=2
 ###
 
 GET {{baseurl}}?actorId=3
@@ -47,7 +47,7 @@ GET {{baseurl}}/7/genres
 POST {{baseurl}}/7/genres
 Content-Type: application/json
 
-[8]
+[3]
 ###
 
 DELETE {{baseurl}}/7/genres/3
@@ -61,8 +61,8 @@ GET {{baseurl}}/5/actors
 POST {{baseurl}}/5/actors
 Content-Type: application/json
 
-[5]
+[1]
 ###
 
-DELETE {{baseurl}}/5/actors/5
+DELETE {{baseurl}}/5/actors/1
 ###

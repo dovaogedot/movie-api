@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 
 import com.dovaogedot.kmdb.mapping.MovieMapperImpl;
 import com.dovaogedot.kmdb.repositories.MovieRepository;
-import com.dovaogedot.kmdb.dto.MovieDTO;
 import com.dovaogedot.kmdb.exceptions.ResourceNotFoundException;
 import com.dovaogedot.kmdb.model.Actor;
 import com.dovaogedot.kmdb.model.Genre;
@@ -18,7 +17,7 @@ import com.dovaogedot.kmdb.model.Movie;
  * Service for managing {@link Movie} entities
  */
 @Service
-public class MovieServiceImpl extends BaseServiceImpl<Movie, Long, MovieDTO> implements MovieService {
+public class MovieServiceImpl extends BaseServiceImpl<Movie, Long> implements MovieService {
 
     private final MovieRepository repository;
 

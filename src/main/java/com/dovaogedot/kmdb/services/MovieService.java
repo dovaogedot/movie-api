@@ -2,11 +2,10 @@ package com.dovaogedot.kmdb.services;
 
 import java.util.List;
 
-import com.dovaogedot.kmdb.dto.MovieDTO;
 import com.dovaogedot.kmdb.model.Movie;
 
 
-public interface MovieService extends BaseService<Movie, Long, MovieDTO> {
+public interface MovieService extends BaseService<Movie, Long> {
     List<Movie> getByGenreId(long id);
     List<Movie> getByActorId(long id);
     List<Movie> getByReleaseYear(int year);

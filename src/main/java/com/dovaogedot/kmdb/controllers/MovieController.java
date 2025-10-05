@@ -6,12 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.dovaogedot.kmdb.dto.ActorDTO;
-import com.dovaogedot.kmdb.dto.GenreDTO;
-import com.dovaogedot.kmdb.dto.MovieDTO;
-import com.dovaogedot.kmdb.mapping.ActorMapper;
-import com.dovaogedot.kmdb.mapping.GenreMapper;
-import com.dovaogedot.kmdb.mapping.MovieMapper;
+import com.dovaogedot.kmdb.model.Actor;
+import com.dovaogedot.kmdb.model.Genre;
 import com.dovaogedot.kmdb.model.Movie;
 import com.dovaogedot.kmdb.services.MovieService;
 
@@ -21,19 +17,13 @@ import com.dovaogedot.kmdb.services.MovieService;
  */
 @RestController
 @RequestMapping("/movies")
-public class MovieController extends BaseController<Movie, Long, MovieDTO> {
+public class MovieController extends BaseController<Movie, Long> {
 
     private final MovieService service;
-    private final MovieMapper mapper;
-    private final GenreMapper genreMapper;
-    private final ActorMapper actorMapper;
 
-    public MovieController(MovieService service, MovieMapper mapper, GenreMapper genreMapper, ActorMapper actorMapper) {
-        super(service, mapper);
+    public MovieController(MovieService service) {
+        super(service);
         this.service = service;
-        this.mapper = mapper;
-        this.genreMapper = genreMapper;
-        this.actorMapper = actorMapper;
     }
 
     /**
@@ -48,12 +38,9 @@ public class MovieController extends BaseController<Movie, Long, MovieDTO> {
      * GET /movies/{id}/genres
      */
     @GetMapping("/{id}/genres")
-    public List<GenreDTO> getGenres(@PathVariable Long id) {
-        var genres = service.getById(id).getGenres().stream()
-                .map(genreMapper::toDto)
-                .toList();
-
-        return genres;
+    public List<Genre> getGenres(@PathVariable Long id) {
+        var genres = service.getById(id).getGenres();
+        return List.copyOf(genres);
     }
 
     /**
@@ -77,12 +64,9 @@ public class MovieController extends BaseController<Movie, Long, MovieDTO> {
      * GET /movies/{id}/actors
      */
     @GetMapping("/{id}/actors")
-    public List<ActorDTO> getActors(@PathVariable Long id) {
-        var actors = service.getById(id).getActors().stream()
-                .map(actorMapper::toDto)
-                .toList();
-
-        return actors;
+    public List<Actor> getActors(@PathVariable Long id) {
+        var actors = service.getById(id).getActors();
+        return List.copyOf(actors);
     }
 
     /**
@@ -98,36 +82,24 @@ public class MovieController extends BaseController<Movie, Long, MovieDTO> {
      * GET /movies?genreId={genreId}
      */
     @GetMapping(params = "genreId")
-    public List<MovieDTO> getByGenre(@RequestParam Long genreId) {
-        var movies = service.getByGenreId(genreId).stream()
-                .map(mapper::toDto)
-                .toList();
-
-        return movies;
+    public List<Movie> getByGenre(@RequestParam Long genreId) {
+        return service.getByGenreId(genreId);
     }
 
     /**
      * GET /movies?actorId={actorId}
      */
     @GetMapping(params = "actorId")
-    public List<MovieDTO> getByActor(@RequestParam Long actorId) {
-        var movies = service.getByActorId(actorId).stream()
-                .map(mapper::toDto)
-                .toList();
-
-        return movies;
+    public List<Movie> getByActor(@RequestParam Long actorId) {
+        return service.getByActorId(actorId);
     }
 
     /**
      * GET /movies?year={year}
      */
     @GetMapping(params = "year")
-    public List<MovieDTO> getByYear(@RequestParam Integer year) {
-        var movies = service.getByReleaseYear(year).stream()
-                .map(mapper::toDto)
-                .toList();
-
-        return movies;
+    public List<Movie> getByYear(@RequestParam Integer year) {
+        return service.getByReleaseYear(year);
     }
 
 }
