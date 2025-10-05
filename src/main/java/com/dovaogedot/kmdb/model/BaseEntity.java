@@ -6,15 +6,18 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import lombok.Getter;
 
+
 /**
  * Base object for all entities. Defines primary key.
  */
 @MappedSuperclass
-public abstract class KmdbEntity {
+public abstract class BaseEntity<ID> {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Getter
-    private long id;
+    private ID id;
 
+
+    public abstract void clearRelations();
 }

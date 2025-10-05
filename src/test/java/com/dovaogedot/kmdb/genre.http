@@ -5,7 +5,7 @@ POST {{baseurl}}
 Content-Type: application/json
 
 {
-    "name": "Anime"
+    "name": "aa"
 }
 ###
 
@@ -14,11 +14,7 @@ GET {{baseurl}}
 ###
 
 
-GET {{baseurl}}/6
-###
-
-
-GET {{baseurl}}/7/movies
+GET {{baseurl}}/8
 ###
 
 
@@ -26,13 +22,13 @@ PATCH {{baseurl}}
 ###
 
 
-PATCH {{baseurl}}/1
+PATCH {{baseurl}}/8
 Content-Type: application/json
 
 {
-   "name": "Anime"
+    "name": "Anaime"
 }
 ###
 
 
-DELETE {{baseurl}}/2
+DELETE {{baseurl}}/8?force=true

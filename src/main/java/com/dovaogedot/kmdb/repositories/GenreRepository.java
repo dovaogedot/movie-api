@@ -11,7 +11,7 @@ import com.dovaogedot.kmdb.model.Genre;
  * CRUD repository for {@link Genre} entity
  */
 @Repository
-public interface GenreRepository extends KmdbRepository<Genre> {
+public interface GenreRepository extends BaseRepository<Genre, Long> {
 
     /**
      * Finds genre with given name

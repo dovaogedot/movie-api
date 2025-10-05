@@ -5,9 +5,9 @@ POST {{baseurl}}
 Content-Type: application/json
 
 {
-    "title": "The Wolverine",
-    "releaseYear": 2013,
-    "duration": 126
+    "title": "Harry Potter and the Philosopher's Stone",
+    "releaseYear": 2001,
+    "duration": 125
 }
 ###
 
@@ -17,11 +17,11 @@ GET {{baseurl}}
 GET {{baseurl}}/4
 ###
 
-PATCH {{baseurl}}/1
+PATCH {{baseurl}}/7
 Content-Type: application/json
 
 {
-   "name": "Anime"
+   "title": ""
 }
 ###
 
@@ -30,7 +30,7 @@ DELETE {{baseurl}}/7
 
 
 
-GET {{baseurl}}?genreId=1
+GET {{baseurl}}?genreId=8
 ###
 
 GET {{baseurl}}?actorId=3
@@ -41,16 +41,16 @@ GET {{baseurl}}?year=2015
 
 
 
-GET {{baseurl}}/5/genres
+GET {{baseurl}}/7/genres
 ###
 
-POST {{baseurl}}/2/genres
+POST {{baseurl}}/7/genres
 Content-Type: application/json
 
-[1, 2, 3]
+[8]
 ###
 
-DELETE {{baseurl}}/2/genres/3
+DELETE {{baseurl}}/7/genres/3
 ###
 
 

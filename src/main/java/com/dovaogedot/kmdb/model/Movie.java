@@ -1,11 +1,11 @@
 package com.dovaogedot.kmdb.model;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
 import com.dovaogedot.kmdb.exceptions.RelationExistsException;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
@@ -20,51 +20,59 @@ import lombok.Setter;
 
 
 @Entity
-public class Movie extends KmdbEntity {
+@Getter @Setter
+public class Movie extends BaseEntity<Long> {
 
     @NotEmpty 
-    @Getter @Setter
     private String title;
 
     @NotNull @Positive
-    @Getter @Setter
     private int releaseYear;
 
     @NotNull @Positive
-    @Getter @Setter
     private int duration;
 
     // relations
 
-    @ManyToMany(cascade = CascadeType.PERSIST)
+    @ManyToMany
     @JoinTable(
         name = "movie_genre",
         joinColumns = @JoinColumn(name = "movie_id"),
-        inverseJoinColumns = @JoinColumn(name = "genre_id")
-    )
-    @Getter
+        inverseJoinColumns = @JoinColumn(name = "genre_id"))
     private Set<Genre> genres = new HashSet<>();
 
-    @ManyToMany(cascade = CascadeType.PERSIST)
+    @ManyToMany
     @JoinTable(
         name = "movie_actor",
         joinColumns = @JoinColumn(name = "movie_id"),
-        inverseJoinColumns = @JoinColumn(name = "actor_id")
-    )
-    @Getter
+        inverseJoinColumns = @JoinColumn(name = "actor_id"))
     private Set<Actor> actors = new HashSet<>();
 
+    //
+
+    @Override
+    public void clearRelations() {
+        actors.forEach(a -> a.getMovies().remove(this));
+        actors.clear();
+
+        genres.forEach(g -> g.getMovies().remove(this));
+        genres.clear();
+    }
 
     @PreRemove
-    private void preRemove() {
+    public void preRemove() {
+        var relations = new HashMap<String, Integer>();
+        
         if (!actors.isEmpty()) {
-            throw new RelationExistsException(
-                "Cannot delete movie '" + title + "'' because it has " + actors.size() + "associated actors");
+            relations.put("actors", actors.size());
         }
 
         if (!genres.isEmpty()) {
-            throw new RelationExistsException(
-                "Cannot delete movie '" + title + "'' because it has " + genres.size() + "associated genres");
+            relations.put("genres", genres.size());
+        }
+
+        if (!relations.isEmpty()) {
+            throw new RelationExistsException("movie '" + title + "'", relations);
         }
     }
 }

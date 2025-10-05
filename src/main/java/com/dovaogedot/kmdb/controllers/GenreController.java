@@ -1,12 +1,10 @@
 package com.dovaogedot.kmdb.controllers;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.dovaogedot.kmdb.dto.GenreDTO;
 import com.dovaogedot.kmdb.mapping.GenreMapper;
-import com.dovaogedot.kmdb.dto.GenrePayload;
-import com.dovaogedot.kmdb.dto.GenreProjection;
 import com.dovaogedot.kmdb.model.Genre;
 import com.dovaogedot.kmdb.services.GenreService;
 
@@ -16,11 +14,8 @@ import com.dovaogedot.kmdb.services.GenreService;
  */
 @RestController
 @RequestMapping("/genres")
-public class GenreController extends KmdbController<
-        Genre, GenrePayload, GenreProjection,
-        GenreService, GenreMapper> {
+public class GenreController extends BaseController<Genre, Long, GenreDTO> {
 
-    @Autowired
     public GenreController(GenreService service, GenreMapper mapper) {
         super(service, mapper);
     }

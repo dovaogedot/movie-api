@@ -2,6 +2,7 @@ package com.dovaogedot.kmdb.exceptions;
 
 import lombok.Getter;
 
+
 /**
  * Resource cannot exist because iss state conflicts with another one's
  */
@@ -22,5 +23,5 @@ public class ConflictingResourceException extends RuntimeException {
         
         this.otherResourceId = otherResourceId;
     }
-
+    
 }

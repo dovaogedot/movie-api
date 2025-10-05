@@ -11,7 +11,7 @@ import com.dovaogedot.kmdb.model.Movie;
  * CRUD repository for {@link Movie} entity
  */
 @Repository
-public interface MovieRepository extends KmdbRepository<Movie> {
+public interface MovieRepository extends BaseRepository<Movie, Long> {
 
     /**
      * Finds movies which are of given genre

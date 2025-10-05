@@ -2,18 +2,16 @@ package com.dovaogedot.kmdb.controllers;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.dovaogedot.kmdb.dto.ActorDTO;
+import com.dovaogedot.kmdb.dto.GenreDTO;
+import com.dovaogedot.kmdb.dto.MovieDTO;
 import com.dovaogedot.kmdb.mapping.ActorMapper;
 import com.dovaogedot.kmdb.mapping.GenreMapper;
 import com.dovaogedot.kmdb.mapping.MovieMapper;
-import com.dovaogedot.kmdb.dto.ActorProjection;
-import com.dovaogedot.kmdb.dto.GenreProjection;
-import com.dovaogedot.kmdb.dto.MoviePayload;
-import com.dovaogedot.kmdb.dto.MovieProjection;
 import com.dovaogedot.kmdb.model.Movie;
 import com.dovaogedot.kmdb.services.MovieService;
 
@@ -23,113 +21,113 @@ import com.dovaogedot.kmdb.services.MovieService;
  */
 @RestController
 @RequestMapping("/movies")
-public class MovieController extends KmdbController<
-        Movie, MoviePayload, MovieProjection,
-        MovieService, MovieMapper> {
+public class MovieController extends BaseController<Movie, Long, MovieDTO> {
 
-    @Autowired
-    public MovieController(MovieService service, MovieMapper mapper) {
+    private final MovieService service;
+    private final MovieMapper mapper;
+    private final GenreMapper genreMapper;
+    private final ActorMapper actorMapper;
+
+    public MovieController(MovieService service, MovieMapper mapper, GenreMapper genreMapper, ActorMapper actorMapper) {
         super(service, mapper);
+        this.service = service;
+        this.mapper = mapper;
+        this.genreMapper = genreMapper;
+        this.actorMapper = actorMapper;
     }
 
     /**
      * POST /movies/{id}/genres
      */
     @PostMapping("/{id}/genres")
-    public ResponseEntity<Void> addGenre(@PathVariable long id, @RequestBody List<Long> genreIds) {
+    public void addGenre(@PathVariable Long id, @RequestBody List<Long> genreIds) {
         service.addGenres(id, genreIds);
-
-        return ResponseEntity.ok().build();
     }
 
     /**
      * GET /movies/{id}/genres
      */
     @GetMapping("/{id}/genres")
-    public ResponseEntity<List<GenreProjection>> getGenres(@PathVariable long id) {
+    public List<GenreDTO> getGenres(@PathVariable Long id) {
         var genres = service.getById(id).getGenres().stream()
-                .map(GenreMapper.INSTANCE::toProjection)
+                .map(genreMapper::toDto)
                 .toList();
 
-        return ResponseEntity.ok(genres);
+        return genres;
     }
 
     /**
      * DELETE /movies/{id}/genres/{genreId}
      */
     @DeleteMapping("/{id}/genres/{genreId}")
-    public ResponseEntity<Void> deleteGenre(@PathVariable long id, @PathVariable long genreId) {
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteGenre(@PathVariable Long id, @PathVariable Long genreId) {
         service.deleteGenre(id, genreId);
-
-        return ResponseEntity.noContent().build();
     }
 
     /**
      * POST /movies/{id}/actors
      */
     @PostMapping("/{id}/actors")
-    public ResponseEntity<Void> addActor(@PathVariable long id, @RequestBody List<Long> actorIds) {
+    public void addActor(@PathVariable Long id, @RequestBody List<Long> actorIds) {
         service.addActors(id, actorIds);
-
-        return ResponseEntity.ok().build();
     }
 
     /**
      * GET /movies/{id}/actors
      */
     @GetMapping("/{id}/actors")
-    public ResponseEntity<List<ActorProjection>> getActors(@PathVariable long id) {
+    public List<ActorDTO> getActors(@PathVariable Long id) {
         var actors = service.getById(id).getActors().stream()
-                .map(ActorMapper.INSTANCE::toProjection)
+                .map(actorMapper::toDto)
                 .toList();
 
-        return ResponseEntity.ok(actors);
+        return actors;
     }
 
     /**
      * DELETE /movies/{id}/actors/{actorId}
      */
     @DeleteMapping("/{id}/actors/{actorId}")
-    public ResponseEntity<Void> deleteActor(@PathVariable long id, @PathVariable long actorId) {
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteActor(@PathVariable Long id, @PathVariable Long actorId) {
         service.deleteActor(id, actorId);
-
-        return ResponseEntity.noContent().build();
     }
 
     /**
      * GET /movies?genreId={genreId}
      */
     @GetMapping(params = "genreId")
-    public ResponseEntity<List<MovieProjection>> getByGenre(@RequestParam Long genreId) {
+    public List<MovieDTO> getByGenre(@RequestParam Long genreId) {
         var movies = service.getByGenreId(genreId).stream()
-                .map(mapper::toProjection)
+                .map(mapper::toDto)
                 .toList();
 
-        return ResponseEntity.ok(movies);
+        return movies;
     }
 
     /**
      * GET /movies?actorId={actorId}
      */
     @GetMapping(params = "actorId")
-    public ResponseEntity<List<MovieProjection>> getByActor(@RequestParam Long actorId) {
+    public List<MovieDTO> getByActor(@RequestParam Long actorId) {
         var movies = service.getByActorId(actorId).stream()
-                .map(mapper::toProjection)
+                .map(mapper::toDto)
                 .toList();
 
-        return ResponseEntity.ok(movies);
+        return movies;
     }
 
     /**
      * GET /movies?year={year}
      */
     @GetMapping(params = "year")
-    public ResponseEntity<List<MovieProjection>> getByYear(@RequestParam Integer year) {
+    public List<MovieDTO> getByYear(@RequestParam Integer year) {
         var movies = service.getByReleaseYear(year).stream()
-                .map(mapper::toProjection)
+                .map(mapper::toDto)
                 .toList();
 
-        return ResponseEntity.ok(movies);
+        return movies;
     }
 
 }

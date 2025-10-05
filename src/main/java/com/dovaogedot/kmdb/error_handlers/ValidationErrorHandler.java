@@ -55,7 +55,7 @@ public class ValidationErrorHandler {
      */
     private ResponseEntity<String> createResponse(List<ConstraintViolationDetail> errors) {
         var problem = ProblemDetail.forStatusAndDetail(
-            HttpStatus.UNPROCESSABLE_ENTITY,
+            HttpStatus.BAD_REQUEST,
             "Object validation failed. See 'violations' for more details");
         problem.setProperty("violations", errors);
 

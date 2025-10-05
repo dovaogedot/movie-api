@@ -12,7 +12,7 @@ import com.dovaogedot.kmdb.model.Actor;
  * CRUD repository for {@link Actor} entity
  */
 @Repository
-public interface ActorRepository extends KmdbRepository<Actor> {
+public interface ActorRepository extends BaseRepository<Actor, Long> {
 
     /**
      * Finds actor with given name

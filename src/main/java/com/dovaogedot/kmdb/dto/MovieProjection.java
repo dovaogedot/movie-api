@@ -1,9 +1,0 @@
-package com.dovaogedot.kmdb.dto;
-
-
-public class MovieProjection {
-    public Long id;
-    public String title;
-    public Integer releaseYear;
-    public Integer duration;
-}

@@ -5,8 +5,8 @@ POST {{baseurl}}
 Content-Type: application/json
 
 {
-    "name": "Matt Damon",
-    "birthDate": "1970-10-08"
+    "name": "Harry",
+    "birthDate": "1900-01-01"
 }
 ###
 
@@ -32,4 +32,4 @@ Content-Type: application/json
 ###
 
 
-DELETE {{baseurl}}/5
+DELETE {{baseurl}}/6

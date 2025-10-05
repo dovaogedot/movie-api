@@ -1,6 +1,7 @@
 package com.dovaogedot.kmdb.model;
 
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -16,27 +17,38 @@ import lombok.Setter;
 
 
 @Entity
-public class Actor extends KmdbEntity {
+@Getter @Setter
+public class Actor extends BaseEntity<Long> {
 
     @NotEmpty
-    @Getter @Setter
     private String name;
 
     @NotNull
-    @Getter @Setter
     private LocalDate birthDate;
 
     // relations
 
     @ManyToMany(mappedBy = "actors")
-    @Getter
-    private Set<Movie> movies = new HashSet<>();
+    private final Set<Movie> movies = new HashSet<>();
+
+    //
+
+    @Override
+    public void clearRelations() {
+        movies.forEach(m -> m.getActors().remove(this));
+        movies.clear();
+    }
 
     @PreRemove
-    private void preRemove() {
+    public void preRemove() {
+        var relations = new HashMap<String, Integer>();
+        
         if (!movies.isEmpty()) {
-            throw new RelationExistsException(
-                "Cannot delete actor '" + name + "'' because it has " + movies.size() + "associated movies");
+            relations.put("movies", movies.size());
+        }
+
+        if (!relations.isEmpty()) {
+            throw new RelationExistsException("actor '" + name + "'", relations);
         }
     }
 }
