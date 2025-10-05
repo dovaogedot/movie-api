@@ -49,7 +49,7 @@ public class MovieController extends BaseController<Movie, Long> {
     @DeleteMapping("/{id}/genres/{genreId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteGenre(@PathVariable Long id, @PathVariable Long genreId) {
-        service.deleteGenre(id, genreId);
+        service.removeGenre(id, genreId);
     }
 
     /**
@@ -75,7 +75,7 @@ public class MovieController extends BaseController<Movie, Long> {
     @DeleteMapping("/{id}/actors/{actorId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteActor(@PathVariable Long id, @PathVariable Long actorId) {
-        service.deleteActor(id, actorId);
+        service.removeActor(id, actorId);
     }
 
     /**

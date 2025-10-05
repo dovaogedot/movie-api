@@ -11,8 +11,8 @@ public interface MovieService extends BaseService<Movie, Long> {
     List<Movie> getByReleaseYear(int year);
 
     void addGenres(long id, List<Long> genreIds);
-    void deleteGenre(long id, long genreId);
+    void removeGenre(long id, long genreId);
 
     void addActors(long id, List<Long> actorIds);
-    void deleteActor(long id, long actorId);
+    void removeActor(long id, long actorId);
 }

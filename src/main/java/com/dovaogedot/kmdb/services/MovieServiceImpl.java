@@ -92,7 +92,7 @@ public class MovieServiceImpl extends BaseServiceImpl<Movie, Long> implements Mo
      * @param genreId genre id
      * @throws ResourceNotFoundException if no movie or genre found with given id
      */
-    public void deleteGenre(long id, long genreId) {
+    public void removeGenre(long id, long genreId) {
         var movie = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie not found"));
 
@@ -132,7 +132,7 @@ public class MovieServiceImpl extends BaseServiceImpl<Movie, Long> implements Mo
      * @param actorId actor id
      * @throws ResourceNotFoundException if no movie or actor found with given id
      */
-    public void deleteActor(long id, long actorId) {
+    public void removeActor(long id, long actorId) {
         var movie = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie not found"));
 
