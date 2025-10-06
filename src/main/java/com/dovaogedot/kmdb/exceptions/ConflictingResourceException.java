@@ -4,7 +4,7 @@ import lombok.Getter;
 
 
 /**
- * Resource cannot exist because iss state conflicts with another one's
+ * Resource cannot exist because its state conflicts with another one's
  */
 public class ConflictingResourceException extends RuntimeException {
 
@@ -20,7 +20,6 @@ public class ConflictingResourceException extends RuntimeException {
     */
     public ConflictingResourceException(long otherResourceId, String message) {
         super(message);
-        
         this.otherResourceId = otherResourceId;
     }
     

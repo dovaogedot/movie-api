@@ -1,12 +1,13 @@
-package com.dovaogedot.kmdb.services;
+package com.dovaogedot.kmdb.services.impl;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.dovaogedot.kmdb.mapping.ActorMapperImpl;
+import com.dovaogedot.kmdb.mapping.impl.ActorMapperImpl;
 import com.dovaogedot.kmdb.model.Actor;
 import com.dovaogedot.kmdb.repositories.ActorRepository;
+import com.dovaogedot.kmdb.services.ActorService;
 
 
 /**

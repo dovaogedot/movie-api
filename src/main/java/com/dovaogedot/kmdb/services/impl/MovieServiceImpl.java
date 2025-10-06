@@ -1,13 +1,14 @@
-package com.dovaogedot.kmdb.services;
+package com.dovaogedot.kmdb.services.impl;
 
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.dovaogedot.kmdb.mapping.MovieMapperImpl;
 import com.dovaogedot.kmdb.repositories.MovieRepository;
+import com.dovaogedot.kmdb.services.MovieService;
 import com.dovaogedot.kmdb.exceptions.ResourceNotFoundException;
+import com.dovaogedot.kmdb.mapping.impl.MovieMapperImpl;
 import com.dovaogedot.kmdb.model.Actor;
 import com.dovaogedot.kmdb.model.Genre;
 import com.dovaogedot.kmdb.model.Movie;

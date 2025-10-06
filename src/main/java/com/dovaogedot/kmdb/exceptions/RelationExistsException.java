@@ -9,10 +9,16 @@ import java.util.stream.Collectors;
  */
 public class RelationExistsException extends RuntimeException {
     
-    public RelationExistsException(String message) {
+    private RelationExistsException(String message) {
         super(message);
     }
 
+    /**
+     * Constructs exception message based on entity name and number of relations
+     * 
+     * @param thisResourceName name describing entity
+     * @param relationsCount existing relations and their count
+     */
     public RelationExistsException(String thisResourceName, Map<String, Integer> relationsCount) {
         this("Cannot delete " + thisResourceName + " because it has "
             + relationsCount.entrySet().stream()

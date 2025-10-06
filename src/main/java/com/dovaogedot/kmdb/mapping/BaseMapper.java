@@ -1,6 +1,10 @@
 package com.dovaogedot.kmdb.mapping;
 
-
+/**
+ * Maps entities.
+ *
+ * @param <T> type of entity being mapped
+ */
 public interface BaseMapper<T> {
     /**
      * Merges two entities ignoring null values

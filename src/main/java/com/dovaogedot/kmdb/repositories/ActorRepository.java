@@ -23,7 +23,7 @@ public interface ActorRepository extends BaseRepository<Actor, Long> {
     public Optional<Actor> findByName(String name);
 
     /**
-     * Finds actor with given name
+     * Finds actors with given name
      * 
      * @param name actor's name
      * @return list of actors

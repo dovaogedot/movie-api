@@ -42,9 +42,9 @@ public class ValidationErrorHandler {
      * @param reason why the received state is not valid
      */
     record ConstraintViolationDetail(
-            String property,
-            Object received,
-            String reason) {
+        String property,
+        Object received,
+        String reason) {
     }
     
     /**
@@ -100,6 +100,7 @@ public class ValidationErrorHandler {
                     })
                     .toList();
 
+            // should never happen
             default -> 
                 throw new IllegalArgumentException("Unexpected exception type: " + exception.getClass().getName());
         };

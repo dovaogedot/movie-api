@@ -23,6 +23,7 @@ public abstract class BaseEntity<ID> {
     @Null(message = "Id must not be provided", groups = {Post.class, Patch.class})
     private ID id;
 
+    //
 
     public abstract void clearRelations();
 }

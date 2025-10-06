@@ -62,7 +62,9 @@ public class GenericErrorHandler {
         return ResponseEntity.of(problem).build();
     }
 
-    /** Handles {@link RelationExistsException} */
+    /** 
+     * Handles {@link RelationExistsException} 
+    */
     @ExceptionHandler(RelationExistsException.class)
     public ResponseEntity<String> handleRelationExistsException(RelationExistsException ex) {
         var message = ex.getMessage();

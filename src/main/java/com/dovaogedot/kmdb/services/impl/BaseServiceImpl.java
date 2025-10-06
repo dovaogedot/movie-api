@@ -1,4 +1,4 @@
-package com.dovaogedot.kmdb.services;
+package com.dovaogedot.kmdb.services.impl;
 
 import java.util.List;
 import java.util.Optional;
@@ -6,12 +6,11 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import com.dovaogedot.kmdb.repositories.BaseRepository;
-import com.dovaogedot.kmdb.utils.Pipe;
+import com.dovaogedot.kmdb.services.BaseService;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
-import lombok.experimental.ExtensionMethod;
 
 import com.dovaogedot.kmdb.exceptions.RelationExistsException;
 import com.dovaogedot.kmdb.exceptions.ResourceNotFoundException;
@@ -32,7 +31,6 @@ import com.dovaogedot.kmdb.model.BaseEntity;
  */
 @Service
 @RequiredArgsConstructor
-@ExtensionMethod(Pipe.class)
 public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements BaseService<T, ID> {
 
     private final BaseRepository<T, ID> repository;
