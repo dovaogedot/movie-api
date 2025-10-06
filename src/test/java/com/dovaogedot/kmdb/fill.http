@@ -1,0 +1,8 @@
+@baseurl = http://localhost:8080/fill
+
+
+POST {{baseurl}}
+###
+
+DELETE {{baseurl}}
+###
