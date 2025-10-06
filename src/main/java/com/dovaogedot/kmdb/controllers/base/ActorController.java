@@ -1,12 +1,12 @@
-package com.dovaogedot.kmdb.controllers;
+package com.dovaogedot.kmdb.controllers.base;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.dovaogedot.kmdb.model.Actor;
-import com.dovaogedot.kmdb.services.ActorService;
+import com.dovaogedot.kmdb.services.base.ActorService;
 
 
 /**
@@ -27,8 +27,8 @@ public class ActorController extends BaseController<Actor, Long> {
      * GET /actors?name={name}
      */
     @GetMapping(params = "name")
-    public List<Actor> getByName(@RequestParam String name) {
-        return service.findAllByName(name);
+    public Page<Actor> getByName(@RequestParam String name, Pageable page) {
+        return service.findByName(name, page);
     }
 
 }

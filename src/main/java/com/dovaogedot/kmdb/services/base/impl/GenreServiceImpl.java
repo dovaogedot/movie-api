@@ -1,9 +1,9 @@
-package com.dovaogedot.kmdb.services.impl;
+package com.dovaogedot.kmdb.services.base.impl;
 
 import org.springframework.stereotype.Service;
 
 import com.dovaogedot.kmdb.repositories.GenreRepository;
-import com.dovaogedot.kmdb.services.GenreService;
+import com.dovaogedot.kmdb.services.base.GenreService;
 import com.dovaogedot.kmdb.exceptions.ConflictingResourceException;
 import com.dovaogedot.kmdb.mapping.impl.GenreMapperImpl;
 import com.dovaogedot.kmdb.model.Genre;

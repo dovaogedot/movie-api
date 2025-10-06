@@ -1,12 +1,13 @@
-package com.dovaogedot.kmdb.services.impl;
+package com.dovaogedot.kmdb.services.base.impl;
 
-import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.dovaogedot.kmdb.repositories.BaseRepository;
-import com.dovaogedot.kmdb.services.BaseService;
+import com.dovaogedot.kmdb.services.base.BaseService;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -46,17 +47,20 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements B
      * @param entity entity to save
      * @return created entity
      */
+    @Override
     public T save(T entity) {
         return repository.save(entity);
     }
 
     /**
-     * Finds all entities
+     * Finds all entities and paginates them
      * 
-     * @return list of found entities
+     * @param page pagination parameters
+     * @return page of found entities
      */
-    public List<T> getAll() {
-        return repository.findAll();
+    @Override
+    public Page<T> getAll(Pageable page) {
+        return repository.findAll(page);
     }
 
     /**
@@ -66,6 +70,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements B
      * @return entity with given id
      * @throws ResourceNotFoundException if no entity with given id was found
      */
+    @Override
     public T getById(ID id) {
         return repository.findById(id)
                 .orElseThrow(ResourceNotFoundException::new);
@@ -91,6 +96,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements B
      * @return updated entity
      * @throws ResourceNotFoundException if no entity with given id was found
      */
+    @Override
     public T updateById(ID id, T updates) {
         var entity = getById(id);
         return update(entity, updates);
@@ -103,6 +109,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements B
      * @throws ResourceNotFoundException if no entity with given id was found
      * @throws RelationExistsException if entity has relations with other entities
      */
+    @Override
     public void deleteById(ID id) {
         var entity = getById(id);
         delete(entity);
@@ -114,7 +121,8 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements B
      * @param id entity id
      * @throws ResourceNotFoundException if no entity with given id was found
      */
-    public void deleteByIdForced(ID id) {
+    @Override
+    public void deleteByIdForce(ID id) {
         var entity = getById(id);
         entity.clearRelations();
         delete(entity);
@@ -126,7 +134,6 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements B
     
     /**
      * Deletes entity
-     * 
      * @param entity entity to delete
      */
     protected void delete(T entity) {

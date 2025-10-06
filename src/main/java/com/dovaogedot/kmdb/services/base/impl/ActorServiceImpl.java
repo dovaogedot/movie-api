@@ -1,13 +1,13 @@
-package com.dovaogedot.kmdb.services.impl;
+package com.dovaogedot.kmdb.services.base.impl;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.dovaogedot.kmdb.mapping.impl.ActorMapperImpl;
 import com.dovaogedot.kmdb.model.Actor;
 import com.dovaogedot.kmdb.repositories.ActorRepository;
-import com.dovaogedot.kmdb.services.ActorService;
+import com.dovaogedot.kmdb.services.base.ActorService;
 
 
 /**
@@ -29,8 +29,9 @@ public class ActorServiceImpl extends BaseServiceImpl<Actor, Long> implements Ac
      * @param name actor's name
      * @return list of actors
      */
-    public List<Actor> findAllByName(String name) {
-        return repository.findAllByName(name);
+    @Override
+    public Page<Actor> findByName(String name, Pageable page) {
+        return repository.findByName(name, page);
     }
 
 }

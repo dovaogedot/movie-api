@@ -17,11 +17,13 @@ import jakarta.persistence.PreRemove;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 
 @Entity
 @Getter @Setter
+@NoArgsConstructor
 public class Genre extends BaseEntity<Long> {
 
     @Column(unique = true)
@@ -37,6 +39,10 @@ public class Genre extends BaseEntity<Long> {
     private Set<Movie> movies = new HashSet<>();
 
     //
+
+    public Genre(String name) {
+        this.name = name;
+    }
 
     @Override
     public void clearRelations() {

@@ -1,8 +1,9 @@
 package com.dovaogedot.kmdb.repositories;
 
-import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import com.dovaogedot.kmdb.model.Actor;
@@ -28,6 +29,6 @@ public interface ActorRepository extends BaseRepository<Actor, Long> {
      * @param name actor's name
      * @return list of actors
      */
-    public List<Actor> findAllByName(String name);
+    public Page<Actor> findByName(String name, Pageable page);
 
 }

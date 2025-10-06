@@ -18,11 +18,13 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 
 @Entity
 @Getter @Setter
+@NoArgsConstructor
 public class Movie extends BaseEntity<Long> {
 
     @NotNull(groups = Post.class)
@@ -56,6 +58,12 @@ public class Movie extends BaseEntity<Long> {
     private Set<Actor> actors = new HashSet<>();
 
     //
+
+    public Movie(String title, int releaseYear, int duration) {
+        this.title = title;
+        this.releaseYear = releaseYear;
+        this.duration = duration;
+    }
 
     @Override
     public void clearRelations() {

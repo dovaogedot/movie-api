@@ -1,10 +1,10 @@
-package com.dovaogedot.kmdb.controllers;
+package com.dovaogedot.kmdb.controllers.base;
 
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.dovaogedot.kmdb.model.Genre;
-import com.dovaogedot.kmdb.services.GenreService;
+import com.dovaogedot.kmdb.services.base.GenreService;
 
 
 /**

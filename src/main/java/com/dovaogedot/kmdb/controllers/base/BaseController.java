@@ -1,7 +1,7 @@
-package com.dovaogedot.kmdb.controllers;
+package com.dovaogedot.kmdb.controllers.base;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -19,20 +19,22 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import com.dovaogedot.kmdb.dto.groups.Patch;
 import com.dovaogedot.kmdb.dto.groups.Post;
 import com.dovaogedot.kmdb.model.BaseEntity;
-import com.dovaogedot.kmdb.services.BaseService;
+import com.dovaogedot.kmdb.services.base.BaseService;
 
 import jakarta.validation.groups.Default;
-import lombok.RequiredArgsConstructor;
 
 
 /**
  * Basic REST conroller for api calls to manage KMDB.
  */
 @RestController
-@RequiredArgsConstructor
 public abstract class BaseController<T extends BaseEntity<ID>, ID> {
 
     private final BaseService<T, ID> service;
+
+    public BaseController(BaseService<T, ID> service) {
+        this.service = service;
+    }
 
     /**
      * POST /[entity]
@@ -51,11 +53,11 @@ public abstract class BaseController<T extends BaseEntity<ID>, ID> {
     }
 
     /**
-     * GET /[entity]
+     * GET /[entity]?page={page}&size={size}&sort={sort}
      */
     @GetMapping
-    public List<T> get() {
-        return service.getAll();
+    public Page<T> get(Pageable page) {
+        return service.getAll(page);
     }
 
     /**
@@ -85,7 +87,7 @@ public abstract class BaseController<T extends BaseEntity<ID>, ID> {
             @RequestParam(defaultValue = "false") boolean force) {
 
         if (force) {
-            service.deleteByIdForced(id);
+            service.deleteByIdForce(id);
         } else {
             service.deleteById(id);
         }

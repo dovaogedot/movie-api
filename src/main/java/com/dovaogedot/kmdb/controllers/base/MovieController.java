@@ -1,7 +1,9 @@
-package com.dovaogedot.kmdb.controllers;
+package com.dovaogedot.kmdb.controllers.base;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RestController;
@@ -9,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.dovaogedot.kmdb.model.Actor;
 import com.dovaogedot.kmdb.model.Genre;
 import com.dovaogedot.kmdb.model.Movie;
-import com.dovaogedot.kmdb.services.MovieService;
+import com.dovaogedot.kmdb.services.base.MovieService;
 
 
 /**
@@ -38,9 +40,8 @@ public class MovieController extends BaseController<Movie, Long> {
      * GET /movies/{id}/genres
      */
     @GetMapping("/{id}/genres")
-    public List<Genre> getGenres(@PathVariable Long id) {
-        var genres = service.getById(id).getGenres();
-        return List.copyOf(genres);
+    public Page<Genre> getGenres(@PathVariable Long id, Pageable page) {
+        return service.findGenresById(id, page);
     }
 
     /**
@@ -64,9 +65,8 @@ public class MovieController extends BaseController<Movie, Long> {
      * GET /movies/{id}/actors
      */
     @GetMapping("/{id}/actors")
-    public List<Actor> getActors(@PathVariable Long id) {
-        var actors = service.getById(id).getActors();
-        return List.copyOf(actors);
+    public Page<Actor> getActors(@PathVariable Long id, Pageable page) {
+        return service.findActorsById(id, page);
     }
 
     /**
@@ -82,24 +82,24 @@ public class MovieController extends BaseController<Movie, Long> {
      * GET /movies?genreId={genreId}
      */
     @GetMapping(params = "genreId")
-    public List<Movie> getByGenre(@RequestParam Long genreId) {
-        return service.getByGenreId(genreId);
+    public Page<Movie> getByGenre(@RequestParam Long genreId, Pageable page) {
+        return service.findByGenreId(genreId, page);
     }
 
     /**
      * GET /movies?actorId={actorId}
      */
     @GetMapping(params = "actorId")
-    public List<Movie> getByActor(@RequestParam Long actorId) {
-        return service.getByActorId(actorId);
+    public Page<Movie> getByActor(@RequestParam Long actorId, Pageable page) {
+        return service.findByActorId(actorId, page);
     }
 
     /**
      * GET /movies?year={year}
      */
     @GetMapping(params = "year")
-    public List<Movie> getByYear(@RequestParam Integer year) {
-        return service.getByReleaseYear(year);
+    public Page<Movie> getByYear(@RequestParam Integer year, Pageable page) {
+        return service.findByReleaseYear(year, page);
     }
 
 }

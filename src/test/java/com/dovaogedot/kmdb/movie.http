@@ -14,7 +14,10 @@ Content-Type: application/json
 GET {{baseurl}}
 ###
 
-GET {{baseurl}}/4
+GET {{baseurl}}?page=0&size=3&sort=title,asc
+###
+
+GET {{baseurl}}/14
 ###
 
 PATCH {{baseurl}}/7
@@ -30,18 +33,18 @@ DELETE {{baseurl}}/7
 
 
 
-GET {{baseurl}}?genreId=2
+GET {{baseurl}}?genreId=3
 ###
 
 GET {{baseurl}}?actorId=3
 ###
 
-GET {{baseurl}}?year=2015
+GET {{baseurl}}?year=2021
 ###
 
 
 
-GET {{baseurl}}/7/genres
+GET {{baseurl}}/14/genres
 ###
 
 POST {{baseurl}}/7/genres
@@ -55,7 +58,7 @@ DELETE {{baseurl}}/7/genres/3
 
 
 
-GET {{baseurl}}/5/actors
+GET {{baseurl}}/4/actors
 ###
 
 POST {{baseurl}}/5/actors
@@ -65,4 +68,8 @@ Content-Type: application/json
 ###
 
 DELETE {{baseurl}}/5/actors/1
+###
+
+
+POST {{baseurl}}/fill
 ###

@@ -1,12 +1,14 @@
-package com.dovaogedot.kmdb.services.impl;
+package com.dovaogedot.kmdb.services.base.impl;
 
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.dovaogedot.kmdb.repositories.MovieRepository;
-import com.dovaogedot.kmdb.services.MovieService;
+import com.dovaogedot.kmdb.services.base.MovieService;
 import com.dovaogedot.kmdb.exceptions.ResourceNotFoundException;
 import com.dovaogedot.kmdb.mapping.impl.MovieMapperImpl;
 import com.dovaogedot.kmdb.model.Actor;
@@ -34,11 +36,12 @@ public class MovieServiceImpl extends BaseServiceImpl<Movie, Long> implements Mo
      * @return list of movies
      * @throws ResourceNotFoundException if no genre found with given id
      */
-    public List<Movie> getByGenreId(long id) {
+    @Override
+    public Page<Movie> findByGenreId(long id, Pageable page) {
         getOtherById(Genre.class, id)
                 .orElseThrow(ResourceNotFoundException::new);
         
-        return repository.findAllByGenresId(id);
+        return repository.findByGenresId(id, page);
     }
 
     /**
@@ -48,11 +51,12 @@ public class MovieServiceImpl extends BaseServiceImpl<Movie, Long> implements Mo
      * @return list of movies
      * @throws ResourceNotFoundException if no actor found with given id
      */
-    public List<Movie> getByActorId(long id) {
+    @Override
+    public Page<Movie> findByActorId(long id, Pageable page) {
         getOtherById(Actor.class, id)
                 .orElseThrow(ResourceNotFoundException::new);
         
-        return repository.findAllByActorsId(id);
+        return repository.findByActorsId(id, page);
     }
 
     /**
@@ -61,8 +65,24 @@ public class MovieServiceImpl extends BaseServiceImpl<Movie, Long> implements Mo
      * @param year release year
      * @return list of movies
      */
-    public List<Movie> getByReleaseYear(int year) {
-        return repository.findAllByReleaseYear(year);
+    @Override
+    public Page<Movie> findByReleaseYear(int year, Pageable page) {
+        return repository.findByReleaseYear(year, page);
+    }
+
+    /**
+     * Finds genres of movie with given id
+     * 
+     * @param id movie id
+     * @return list of genres
+     * @throws ResourceNotFoundException if no movie found with given id
+     */
+    @Override
+    public Page<Genre> findGenresById(long id, Pageable page) {
+        repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Movie not found"));
+
+        return repository.findGenresById(id, page);
     }
 
     /**
@@ -72,6 +92,7 @@ public class MovieServiceImpl extends BaseServiceImpl<Movie, Long> implements Mo
      * @param genreIds list of genre ids
      * @throws ResourceNotFoundException if no movie or genre found with given id
      */
+    @Override
     public void addGenres(long id, List<Long> genreIds) {
         var movie = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie not found"));
@@ -93,6 +114,7 @@ public class MovieServiceImpl extends BaseServiceImpl<Movie, Long> implements Mo
      * @param genreId genre id
      * @throws ResourceNotFoundException if no movie or genre found with given id
      */
+    @Override
     public void removeGenre(long id, long genreId) {
         var movie = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie not found"));
@@ -106,12 +128,28 @@ public class MovieServiceImpl extends BaseServiceImpl<Movie, Long> implements Mo
     }
 
     /**
+     * Finds actors of movie with given id
+     * 
+     * @param id movie id
+     * @return list of actors
+     * @throws ResourceNotFoundException if no movie found with given id
+     */
+    @Override
+    public Page<Actor> findActorsById(long id, Pageable page) {
+        repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Movie not found"));
+
+        return repository.findActorsById(id, page);
+    }
+
+    /**
      * Adds actors to movie's actor list
      * 
      * @param id movie id
      * @param actorIds list of actor ids
      * @throws ResourceNotFoundException if no movie or actor found with given id
      */
+    @Override
     public void addActors(long id, List<Long> actorIds) {
         var movie = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie not found"));
@@ -133,6 +171,7 @@ public class MovieServiceImpl extends BaseServiceImpl<Movie, Long> implements Mo
      * @param actorId actor id
      * @throws ResourceNotFoundException if no movie or actor found with given id
      */
+    @Override
     public void removeActor(long id, long actorId) {
         var movie = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie not found"));

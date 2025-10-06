@@ -1,4 +1,4 @@
-package com.dovaogedot.kmdb.services;
+package com.dovaogedot.kmdb.services.base;
 
 import com.dovaogedot.kmdb.model.Genre;
 
