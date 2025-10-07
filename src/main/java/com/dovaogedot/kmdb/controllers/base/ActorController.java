@@ -30,4 +30,11 @@ public class ActorController extends BaseController<Actor, Long> {
         return service.findByName(name, page);
     }
 
+    /**
+     * Search actors by name
+     */
+    @GetMapping("/search")
+    public Page<Actor> searchByName(@RequestParam String name, Pageable page) {
+        return service.searchByName(name, page);
+    }
 }

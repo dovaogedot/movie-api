@@ -20,7 +20,7 @@ public interface ActorRepository extends BaseRepository<Actor, Long> {
      * @param name actor's name
      * @return maybe actor
      */
-    public Optional<Actor> findByName(String name);
+    public Optional<Actor> findByNameIgnoreCase(String name);
 
     /**
      * Finds actors with given name
@@ -28,7 +28,7 @@ public interface ActorRepository extends BaseRepository<Actor, Long> {
      * @param name actor's name
      * @return page of actors
      */
-    public Page<Actor> findByName(String name, Pageable page);
+    public Page<Actor> findByNameIgnoreCase(String name, Pageable page);
 
     /**
      * Finds actors with name containing given string. Case insensitive.

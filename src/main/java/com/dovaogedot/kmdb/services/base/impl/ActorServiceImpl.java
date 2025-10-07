@@ -21,7 +21,7 @@ public class ActorServiceImpl extends BaseServiceImpl<Actor, Long> implements Ac
 
     @Override
     public Page<Actor> findByName(String name, Pageable page) {
-        return repository.findByName(name, page);
+        return repository.findByNameIgnoreCase(name, page);
     }
 
     @Override
