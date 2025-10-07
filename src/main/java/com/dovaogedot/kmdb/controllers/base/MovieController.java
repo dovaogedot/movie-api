@@ -42,7 +42,7 @@ public class MovieController extends BaseController<Movie, Long> {
      * Retrieves genres associated with a movie.
      *
      * @param id movie id
-     * @return list of genres associated with the movie
+     * @return page of genres associated with the movie
      */
     @GetMapping("/{id}/genres")
     public Page<Genre> getGenres(@PathVariable Long id, Pageable page) {
@@ -98,30 +98,30 @@ public class MovieController extends BaseController<Movie, Long> {
     /**
      * Retrieves movies of a given genre.
      *
-     * @param id actor id
-     * @return list of movies associated with the actor
+     * @param genre actor id
+     * @return page of movies associated with the actor
      */
-    @GetMapping(params = "genreId")
-    public Page<Movie> getByGenre(@RequestParam Long genreId, Pageable page) {
-        return service.findByGenreId(genreId, page);
+    @GetMapping(params = "genre")
+    public Page<Movie> getByGenre(@RequestParam Long genre, Pageable page) {
+        return service.findByGenreId(genre, page);
     }
 
     /**
      * Retrieves movies in which an actor starred.
      * 
-     * @param actorId actor id
-     * @return list of movies in which an actor starred
+     * @param actor actor id
+     * @return page of movies in which an actor starred
      */
-    @GetMapping(params = "actorId")
-    public Page<Movie> getByActor(@RequestParam Long actorId, Pageable page) {
-        return service.findByActorId(actorId, page);
+    @GetMapping(params = "actor")
+    public Page<Movie> getByActor(@RequestParam Long actor, Pageable page) {
+        return service.findByActorId(actor, page);
     }
 
     /**
      * Retrieves movies released in a given year.
      * 
      * @param year release year
-     * @return list of movies released in a given year
+     * @return page of movies released in a given year
      */
     @GetMapping(params = "year")
     public Page<Movie> getByYear(@RequestParam Integer year, Pageable page) {
@@ -132,7 +132,7 @@ public class MovieController extends BaseController<Movie, Long> {
      * Search movies by title containing provided string, case insensitive.
      *
      * @param title movie title
-     * @return list of movies matching the given title
+     * @return page of movies matching the given title
      */
     @GetMapping("/search")
     public Page<Movie> searchByTitle(@RequestParam String title, Pageable page) {
