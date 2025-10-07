@@ -14,7 +14,7 @@ Content-Type: application/json
 GET {{baseurl}}
 ###
 
-GET {{baseurl}}?page=0&size=3&sort=title,asc
+GET {{baseurl}}?page=0&size=4&sort=releaseYear,desc
 ###
 
 GET {{baseurl}}/14

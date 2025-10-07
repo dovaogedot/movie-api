@@ -1,5 +1,7 @@
 package com.dovaogedot.kmdb.services.base;
 
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -34,6 +36,14 @@ public interface BaseService<T, ID> {
      * @return created entity
      */
     T save(T entity);
+
+    /**
+     * Saves all entities
+     * 
+     * @param entities entities to save
+     * @return created entities
+     */
+    List<T> saveAll(List<T> entities);
 
     /**
      * Updates entity with given id with values from another entity

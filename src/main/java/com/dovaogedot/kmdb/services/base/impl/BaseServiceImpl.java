@@ -1,5 +1,6 @@
 package com.dovaogedot.kmdb.services.base.impl;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -31,6 +32,11 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements B
     @Override
     public T save(T entity) {
         return repository.save(entity);
+    }
+
+    @Override
+    public List<T> saveAll(List<T> entities) {
+        return repository.saveAll(entities);
     }
 
     @Override

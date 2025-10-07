@@ -43,10 +43,7 @@ public class FillController {
         Genre thriller = new Genre("Thriller");
         Genre fantasy = new Genre("Fantasy");
 
-        List.of(action, drama, comedy, sciFi, thriller, fantasy)
-                .stream()
-                .map(genreService::save)
-                .toList();
+        genreService.saveAll(List.of(action, drama, comedy, sciFi, thriller, fantasy));
 
         // Actors
         Actor tomCruise = new Actor("Tom Cruise", LocalDate.of(1962, 7, 3));
@@ -74,14 +71,12 @@ public class FillController {
         Actor danielRadcliffe = new Actor("Daniel Radcliffe", LocalDate.of(1989, 7, 23));
         Actor zendaya = new Actor("Zendaya", LocalDate.of(1996, 9, 1));
 
-        List.of(tomCruise, leonardoDiCaprio, mattDamon, ryanGosling, emmaStone, margotRobbie,
+        actorService.saveAll(List.of(
+                tomCruise, leonardoDiCaprio, mattDamon, ryanGosling, emmaStone, margotRobbie,
                 joaquinPhoenix, timotheeChalamet, scarlettJohansson, anneHathaway, chrisPratt,
                 danielCraig, michelleYeoh, jesseEisenberg, florencePugh, anaDeArmas, amyAdams,
                 jeremyRenner, johnDavidWashington, robertPattinson, christianBale, heathLedger, 
-                danielRadcliffe, zendaya)
-                .stream()
-                .map(actorService::save)
-                .toList();
+                danielRadcliffe, zendaya));
 
         // Movies (20 total, 2000–2023)
         Movie edgeOfTomorrow = new Movie("Edge of Tomorrow", 2014, 113);
@@ -110,10 +105,8 @@ public class FillController {
 
         var movies = List.of(edgeOfTomorrow, grandBudapest, inception, theMartian, parasite, knivesOut, madMax,
                 arrival, interstellar, joker, guardians, tenet, darkKnight, superbad, socialNetwork,
-                getOut, bladeRunner2049, niceGuys, everythingEverywhere, dune, gobletOfFire, prisonerOfAzkaban, sorcerersStone)
-                .stream()
-                .map(movieService::save)
-                .toList();
+                getOut, bladeRunner2049, niceGuys, everythingEverywhere, dune, gobletOfFire, prisonerOfAzkaban, sorcerersStone);
+        movieService.saveAll(movies);
 
         Map<Movie, List<Genre>> movieGenres = Map.ofEntries(
                 Map.entry(edgeOfTomorrow, List.of(action, sciFi)),
