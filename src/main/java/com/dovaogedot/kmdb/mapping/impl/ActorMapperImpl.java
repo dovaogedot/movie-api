@@ -10,7 +10,7 @@ import com.dovaogedot.kmdb.mapping.ActorMapper;
 import com.dovaogedot.kmdb.model.Actor;
 
 /**
- * MapStruct implementation of {@link ActorMapper} interface
+ * MapStruct implementation of {@link ActorMapper} interface.
  */
 @Mapper(componentModel = "spring")
 public interface ActorMapperImpl extends ActorMapper {

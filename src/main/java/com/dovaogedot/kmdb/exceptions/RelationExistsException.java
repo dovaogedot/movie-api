@@ -5,7 +5,7 @@ import java.util.stream.Collectors;
 
 /**
  * Unable to delete entity due to it having relationship with one or more
- * entities
+ * entities.
  */
 public class RelationExistsException extends RuntimeException {
 
@@ -14,7 +14,7 @@ public class RelationExistsException extends RuntimeException {
     }
 
     /**
-     * Constructs exception message based on entity name and number of relations
+     * Constructs exception message based on entity name and number of relations.
      * 
      * @param thisResourceName name describing entity
      * @param relationsCount   existing relations and their count

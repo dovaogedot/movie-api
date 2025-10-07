@@ -6,12 +6,12 @@ import org.springframework.data.domain.Pageable;
 import com.dovaogedot.kmdb.model.Actor;
 
 /**
- * Service for managing {@link Actor} entities
+ * Service for managing {@link Actor} entities.
  */
 public interface ActorService extends BaseService<Actor, Long> {
 
     /**
-     * Finds all actors with given name
+     * Finds all actors with given name.
      * 
      * @param name actor's name
      * @return page of actors
@@ -19,7 +19,7 @@ public interface ActorService extends BaseService<Actor, Long> {
     Page<Actor> findByName(String name, Pageable page);
 
     /**
-     * Searches for actors whose name contains the given string
+     * Searches for actors whose name contains the given string.
      * 
      * @param name actor's name to search for
      * @return page of actors matching the search criteria

@@ -24,5 +24,8 @@ public abstract class BaseEntity<ID> {
 
     //
 
+    /**
+     * Breaks all associations with other entities.
+     */
     public abstract void clearRelations();
 }

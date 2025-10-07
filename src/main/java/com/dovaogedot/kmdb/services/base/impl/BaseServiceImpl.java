@@ -54,7 +54,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements B
     }
 
     /**
-     * Updates entity with values from another entity
+     * Updates entity with values from another entity.
      * 
      * @param target  entity to update
      * @param updates entity with desired changes
@@ -95,7 +95,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements B
     }
 
     /**
-     * Deletes entity
+     * Deletes entity.
      * 
      * @param entity entity to delete
      */
@@ -104,7 +104,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity<ID>, ID> implements B
     }
 
     /**
-     * Finds other entity with given id
+     * Finds other entity with given id.
      * 
      * @param id entity id
      * @return entity with given id

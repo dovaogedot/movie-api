@@ -6,7 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 /**
- * Base service for managing entities in KMDB
+ * Base service for managing entities in KMDB.
  * 
  * @param <T>  entity being managed
  * @param <ID> type of entity's ID
@@ -14,7 +14,7 @@ import org.springframework.data.domain.Pageable;
 public interface BaseService<T, ID> {
 
     /**
-     * Finds all entities and paginates them
+     * Finds all entities and paginates them.
      * 
      * @param page pagination parameters
      * @return page of found entities
@@ -22,7 +22,7 @@ public interface BaseService<T, ID> {
     Page<T> getAll(Pageable page);
 
     /**
-     * Finds entity with given id
+     * Finds entity with given id.
      * 
      * @param id entity id
      * @return entity with given id
@@ -30,7 +30,7 @@ public interface BaseService<T, ID> {
     T getById(ID id);
 
     /**
-     * Saves new entity
+     * Saves new entity.
      * 
      * @param entity entity to save
      * @return created entity
@@ -38,7 +38,7 @@ public interface BaseService<T, ID> {
     T save(T entity);
 
     /**
-     * Saves all entities
+     * Saves all entities.
      * 
      * @param entities entities to save
      * @return created entities
@@ -46,7 +46,7 @@ public interface BaseService<T, ID> {
     List<T> saveAll(List<T> entities);
 
     /**
-     * Updates entity with given id with values from another entity
+     * Updates entity with given id with values from another entity.
      * 
      * @param id      id of entity to update
      * @param updates entity with desired changes
@@ -55,14 +55,14 @@ public interface BaseService<T, ID> {
     T updateById(ID id, T entity);
 
     /**
-     * Deletes entity with given id
+     * Deletes entity with given id.
      * 
      * @param id entity id
      */
     void deleteById(ID id);
 
     /**
-     * Deletes entity with given id, removing all existing relations
+     * Deletes entity with given id, removing all existing relations.
      * 
      * @param id entity id
      */

@@ -7,7 +7,7 @@ Content-Type: application/json
 {
     "title": "Harry Potter and the Philosopher's Stone",
     "releaseYear": 2001,
-    "duration": 125
+    "durataion": 125
 }
 ###
 
@@ -17,7 +17,7 @@ GET {{baseurl}}
 GET {{baseurl}}?page=0&size=4&sort=releaseYear,desc
 ###
 
-GET {{baseurl}}/14
+GET {{baseurl}}/7
 ###
 
 PATCH {{baseurl}}/7

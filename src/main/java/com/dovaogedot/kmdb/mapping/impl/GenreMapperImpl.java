@@ -10,7 +10,7 @@ import com.dovaogedot.kmdb.mapping.GenreMapper;
 import com.dovaogedot.kmdb.model.Genre;
 
 /**
- * MapStruct implementation of {@link GenreMapper} interface
+ * MapStruct implementation of {@link GenreMapper} interface.
  */
 @Mapper(componentModel = "spring")
 public interface GenreMapperImpl extends GenreMapper {

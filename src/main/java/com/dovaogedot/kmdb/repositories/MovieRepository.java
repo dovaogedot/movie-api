@@ -10,7 +10,7 @@ import com.dovaogedot.kmdb.model.Genre;
 import com.dovaogedot.kmdb.model.Movie;
 
 /**
- * CRUD repository for {@link Movie} entity
+ * CRUD repository for {@link Movie} entity.
  */
 @Repository
 public interface MovieRepository extends BaseRepository<Movie, Long> {

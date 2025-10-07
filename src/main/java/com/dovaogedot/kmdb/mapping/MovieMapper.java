@@ -2,8 +2,8 @@ package com.dovaogedot.kmdb.mapping;
 
 import com.dovaogedot.kmdb.model.Movie;
 
-
 /**
- * Mapper for {@link Movie} entity
+ * Mapper for {@link Movie} entity.
  */
-public interface MovieMapper extends BaseMapper<Movie> {}
+public interface MovieMapper extends BaseMapper<Movie> {
+}

@@ -9,13 +9,13 @@ import org.springframework.stereotype.Repository;
 import com.dovaogedot.kmdb.model.Actor;
 
 /**
- * CRUD repository for {@link Actor} entity
+ * CRUD repository for {@link Actor} entity.
  */
 @Repository
 public interface ActorRepository extends BaseRepository<Actor, Long> {
 
     /**
-     * Finds actor with given name
+     * Finds actor with given name.
      * 
      * @param name actor's name
      * @return maybe actor
@@ -23,7 +23,7 @@ public interface ActorRepository extends BaseRepository<Actor, Long> {
     public Optional<Actor> findByNameIgnoreCase(String name);
 
     /**
-     * Finds actors with given name
+     * Finds actors with given name.
      * 
      * @param name actor's name
      * @return page of actors

@@ -19,8 +19,8 @@ import jakarta.validation.ConstraintViolationException;
 public class ValidationErrorHandler {
 
     /**
-     * Handles {@link ConstraintViolationException} when managing entities
-     * and {@link MethodArgumentNotValidException} when processing requests
+     * {@link ConstraintViolationException}: when validating JPA entities.
+     * {@link MethodArgumentNotValidException}: when validating DTOs.
      */
     @ExceptionHandler({
             ConstraintViolationException.class,
@@ -34,7 +34,7 @@ public class ValidationErrorHandler {
     }
 
     /**
-     * Explanation why validation failed
+     * Explanation on why validation failed.
      * 
      * @param property the name of property or field which caused validation error
      * @param received the invalid state received
@@ -47,7 +47,7 @@ public class ValidationErrorHandler {
     }
 
     /**
-     * Creates 409 response with list of validation error details
+     * Creates 409 response with list of validation error details.
      * 
      * @param errors list of validation errors to include in body
      * @return response
@@ -62,7 +62,7 @@ public class ValidationErrorHandler {
     }
 
     /**
-     * Processes exception to retrieve list of all validation errors
+     * Processes exception to retrieve list of all validation errors.
      * 
      * @param exception exception containing validation errors
      * @return list of error details

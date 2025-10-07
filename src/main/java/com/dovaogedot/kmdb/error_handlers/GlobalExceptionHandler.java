@@ -20,7 +20,7 @@ import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
 public class GlobalExceptionHandler implements ErrorController {
 
     /**
-     * Handles {@link NoResourceFoundException}
+     * When a request is made to url that does not exist.
      */
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<String> handleNoResourceFound(NoResourceFoundException ex) {
@@ -32,7 +32,8 @@ public class GlobalExceptionHandler implements ErrorController {
     }
 
     /**
-     * Handles incorrect request body types
+     * When an unknown property was provided in resource's body of POST or PATCH
+     * requests.
      */
     @ExceptionHandler(UnrecognizedPropertyException.class)
     public ResponseEntity<String> handleUnrecognizedProperty(UnrecognizedPropertyException ex) {
@@ -46,7 +47,7 @@ public class GlobalExceptionHandler implements ErrorController {
     }
 
     /**
-     * Handles {@link ConflictingResourceExceptio}
+     * When a conflict occurs when trying to create or update a resource.
      */
     @ExceptionHandler(ConflictingResourceException.class)
     public ResponseEntity<String> handleResourceExists(ConflictingResourceException ex) {
@@ -62,7 +63,7 @@ public class GlobalExceptionHandler implements ErrorController {
     }
 
     /**
-     * Handles {@link ResourceNotFoundException}
+     * When a resource with specified search criteria was not found.
      */
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<String> handleResourceNotFound(ResourceNotFoundException ex) {
@@ -76,7 +77,8 @@ public class GlobalExceptionHandler implements ErrorController {
     }
 
     /**
-     * Handles {@link RelationExistsException}
+     * When a request was made to delete a resource that has associations with other
+     * resources.
      */
     @ExceptionHandler(RelationExistsException.class)
     public ResponseEntity<String> handleRelationExistsException(RelationExistsException ex) {

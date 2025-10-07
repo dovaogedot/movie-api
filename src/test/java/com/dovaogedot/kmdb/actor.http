@@ -22,6 +22,9 @@ GET {{baseurl}}/5
 GET {{baseurl}}?name=maTt dAmon
 ###
 
+GET {{baseurl}}/search?name=maTt
+###
+
 
 PATCH {{baseurl}}/5
 Content-Type: application/json

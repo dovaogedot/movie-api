@@ -10,7 +10,7 @@ import com.dovaogedot.kmdb.mapping.MovieMapper;
 import com.dovaogedot.kmdb.model.Movie;
 
 /**
- * MapStruct implementation of {@link MovieMapper} interface
+ * MapStruct implementation of {@link MovieMapper} interface.
  */
 @Mapper(componentModel = "spring")
 public interface MovieMapperImpl extends MovieMapper {

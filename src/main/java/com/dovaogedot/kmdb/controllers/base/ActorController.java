@@ -2,6 +2,7 @@ package com.dovaogedot.kmdb.controllers.base;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,17 +24,25 @@ public class ActorController extends BaseController<Actor, Long> {
     }
 
     /**
-     * GET /actors?name={name}
+     * Retrieve actor with given name.
+     * 
+     * @param name actor's name
+     * @return actor with given name
      */
     @GetMapping(params = "name")
+    @ResponseStatus(HttpStatus.OK)
     public Page<Actor> getByName(@RequestParam String name, Pageable page) {
         return service.findByName(name, page);
     }
 
     /**
-     * Search actors by name
+     * Search actors by name that contains given string, case insensitive.
+     * 
+     * @param name actor's name
+     * @return actors that contains given string in their names
      */
     @GetMapping("/search")
+    @ResponseStatus(HttpStatus.OK)
     public Page<Actor> searchByName(@RequestParam String name, Pageable page) {
         return service.searchByName(name, page);
     }

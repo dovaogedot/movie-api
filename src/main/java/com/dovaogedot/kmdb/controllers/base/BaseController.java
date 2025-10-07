@@ -36,9 +36,13 @@ public abstract class BaseController<T extends BaseEntity<ID>, ID> {
     }
 
     /**
-     * POST /[entity]
+     * Creates an entity.
+     *
+     * @param entity the entity to create
+     * @return location of the new resource
      */
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<Void> post(@RequestBody @Validated(value = Post.class) T entity) {
         var saved = service.save(entity);
 
@@ -52,32 +56,48 @@ public abstract class BaseController<T extends BaseEntity<ID>, ID> {
     }
 
     /**
-     * GET /[entity]?page={page}&size={size}&sort={sort}
+     * Retrieves all entities.
+     * 
+     * @return paginated list of entities
      */
     @GetMapping
+    @ResponseStatus(HttpStatus.OK)
     public Page<T> get(Pageable page) {
         return service.getAll(page);
     }
 
     /**
-     * GET /[entity]/{id}
+     * Retrieves an entity by its ID.
+     * 
+     * @param id the ID of the entity
+     * @return the entity
      */
     @GetMapping("/{id}")
+    @ResponseStatus(HttpStatus.OK)
     public T get(@PathVariable ID id) {
         return service.getById(id);
     }
 
     /**
-     * PATCH /[entity]/{id}
+     * Applies partial updates to an entity.
+     * 
+     * @param id     the ID of the entity
+     * @param entity entity with fields that need to be updated
      */
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void patch(@PathVariable ID id, @RequestBody @Validated(value = { Default.class, Patch.class }) T entity) {
+    public void patch(
+            @PathVariable ID id,
+            @RequestBody @Validated(value = { Default.class, Patch.class }) T entity) {
         service.updateById(id, entity);
     }
 
     /**
-     * DELETE /[entity]/{id}?force={force:false}
+     * Deletes an entity by its ID. Does not delete if the entity has any
+     * associations with other entities, unless <code>force=true</code> is passed.
+     * 
+     * @param id    the ID of the entity
+     * @param force whether to ignore associations or not
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
