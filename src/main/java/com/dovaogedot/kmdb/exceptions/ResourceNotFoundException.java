@@ -1,6 +1,5 @@
 package com.dovaogedot.kmdb.exceptions;
 
-
 /**
  * No resource were found that matches requested criteria
  */

@@ -13,7 +13,6 @@ import com.dovaogedot.kmdb.model.Genre;
 import com.dovaogedot.kmdb.model.Movie;
 import com.dovaogedot.kmdb.services.base.MovieService;
 
-
 /**
  * REST controller for {@link Movie} resource
  */
@@ -102,4 +101,11 @@ public class MovieController extends BaseController<Movie, Long> {
         return service.findByReleaseYear(year, page);
     }
 
+    /**
+     * Search movies by title
+     */
+    @GetMapping("/search")
+    public Page<Movie> searchByTitle(@RequestParam String title, Pageable page) {
+        return service.searchByTitle(title, page);
+    }
 }

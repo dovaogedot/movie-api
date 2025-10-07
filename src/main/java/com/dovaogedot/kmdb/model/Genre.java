@@ -20,9 +20,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-
 @Entity
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor
 public class Genre extends BaseEntity<Long> {
 
@@ -49,11 +49,11 @@ public class Genre extends BaseEntity<Long> {
         movies.forEach(m -> m.getGenres().remove(this));
         movies.clear();
     }
-    
+
     @PreRemove
     public void preRemove() {
         var relations = new HashMap<String, Integer>();
-        
+
         if (!movies.isEmpty()) {
             relations.put("movies", movies.size());
         }

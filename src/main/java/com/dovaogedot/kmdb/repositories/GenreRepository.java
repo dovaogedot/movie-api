@@ -6,7 +6,6 @@ import org.springframework.stereotype.Repository;
 
 import com.dovaogedot.kmdb.model.Genre;
 
-
 /**
  * CRUD repository for {@link Genre} entity
  */
@@ -20,5 +19,5 @@ public interface GenreRepository extends BaseRepository<Genre, Long> {
      * @return maybe genre
      */
     public Optional<Genre> findByName(String name);
-    
+
 }

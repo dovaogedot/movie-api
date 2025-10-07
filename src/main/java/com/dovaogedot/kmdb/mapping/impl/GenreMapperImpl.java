@@ -9,7 +9,6 @@ import org.mapstruct.factory.Mappers;
 import com.dovaogedot.kmdb.mapping.GenreMapper;
 import com.dovaogedot.kmdb.model.Genre;
 
-
 /**
  * MapStruct implementation of {@link GenreMapper} interface
  */

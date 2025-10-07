@@ -13,7 +13,6 @@ import com.dovaogedot.kmdb.exceptions.RelationExistsException;
 import com.dovaogedot.kmdb.exceptions.ResourceNotFoundException;
 import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
 
-
 /**
  * Handles errors
  */
@@ -26,8 +25,8 @@ public class GlobalExceptionHandler implements ErrorController {
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<String> handleNoResourceFound(NoResourceFoundException ex) {
         var problem = ProblemDetail.forStatusAndDetail(
-            HttpStatus.NOT_FOUND,
-            "Resource does not exist");
+                HttpStatus.NOT_FOUND,
+                "Resource does not exist");
 
         return ResponseEntity.of(problem).build();
     }
@@ -70,22 +69,22 @@ public class GlobalExceptionHandler implements ErrorController {
         var message = ex.getMessage();
 
         var problem = ProblemDetail.forStatusAndDetail(
-            HttpStatus.NOT_FOUND,
-            message);
+                HttpStatus.NOT_FOUND,
+                message);
 
         return ResponseEntity.of(problem).build();
     }
 
-    /** 
-     * Handles {@link RelationExistsException} 
-    */
+    /**
+     * Handles {@link RelationExistsException}
+     */
     @ExceptionHandler(RelationExistsException.class)
     public ResponseEntity<String> handleRelationExistsException(RelationExistsException ex) {
         var message = ex.getMessage();
 
         var problem = ProblemDetail.forStatusAndDetail(
-            HttpStatus.CONFLICT, 
-            message);
+                HttpStatus.CONFLICT,
+                message);
 
         return ResponseEntity.of(problem).build();
     }

@@ -23,7 +23,6 @@ import com.dovaogedot.kmdb.services.base.BaseService;
 
 import jakarta.validation.groups.Default;
 
-
 /**
  * Basic REST conroller for api calls to manage KMDB.
  */
@@ -73,7 +72,7 @@ public abstract class BaseController<T extends BaseEntity<ID>, ID> {
      */
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void patch(@PathVariable ID id, @RequestBody @Validated(value = {Default.class, Patch.class}) T entity) {
+    public void patch(@PathVariable ID id, @RequestBody @Validated(value = { Default.class, Patch.class }) T entity) {
         service.updateById(id, entity);
     }
 
@@ -92,5 +91,5 @@ public abstract class BaseController<T extends BaseEntity<ID>, ID> {
             service.deleteById(id);
         }
     }
-    
+
 }

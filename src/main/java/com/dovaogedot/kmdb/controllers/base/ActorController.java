@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.dovaogedot.kmdb.model.Actor;
 import com.dovaogedot.kmdb.services.base.ActorService;
 
-
 /**
  * REST controller for {@link Actor} resource
  */

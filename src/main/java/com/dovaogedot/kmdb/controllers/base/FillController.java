@@ -31,7 +31,7 @@ public class FillController {
     private final MovieService movieService;
     private final GenreService genreService;
     private final ActorService actorService;
-    
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public void fill() {
@@ -47,7 +47,7 @@ public class FillController {
                 .map(genreService::save)
                 .toList();
 
-        // Actors        
+        // Actors
         Actor tomCruise = new Actor("Tom Cruise", LocalDate.of(1962, 7, 3));
         Actor leonardoDiCaprio = new Actor("Leonardo DiCaprio", LocalDate.of(1974, 11, 11));
         Actor mattDamon = new Actor("Matt Damon", LocalDate.of(1970, 10, 8));
@@ -73,7 +73,7 @@ public class FillController {
 
         List.of(tomCruise, leonardoDiCaprio, mattDamon, ryanGosling, emmaStone, margotRobbie,
                 joaquinPhoenix, timotheeChalamet, scarlettJohansson, anneHathaway, chrisPratt,
-                danielCraig, michelleYeoh, jesseEisenberg, florencePugh, anaDeArmas, amyAdams, 
+                danielCraig, michelleYeoh, jesseEisenberg, florencePugh, anaDeArmas, amyAdams,
                 jeremyRenner, johnDavidWashington, robertPattinson, christianBale, heathLedger)
                 .stream()
                 .map(actorService::save)
@@ -107,7 +107,7 @@ public class FillController {
                 .stream()
                 .map(movieService::save)
                 .toList();
-        
+
         Map<Movie, List<Genre>> movieGenres = Map.ofEntries(
                 Map.entry(edgeOfTomorrow, List.of(action, sciFi)),
                 Map.entry(grandBudapest, List.of(comedy, drama)),

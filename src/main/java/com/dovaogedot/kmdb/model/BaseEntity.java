@@ -10,17 +10,16 @@ import jakarta.persistence.MappedSuperclass;
 import jakarta.validation.constraints.Null;
 import lombok.Getter;
 
-
 /**
  * Base object for all entities. Defines primary key.
  */
 @MappedSuperclass
 public abstract class BaseEntity<ID> {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Getter
-    @Null(message = "Id must not be provided", groups = {Post.class, Patch.class})
+    @Null(message = "Id must not be provided", groups = { Post.class, Patch.class })
     private ID id;
 
     //

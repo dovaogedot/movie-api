@@ -9,7 +9,6 @@ import org.mapstruct.factory.Mappers;
 import com.dovaogedot.kmdb.mapping.ActorMapper;
 import com.dovaogedot.kmdb.model.Actor;
 
-
 /**
  * MapStruct implementation of {@link ActorMapper} interface
  */

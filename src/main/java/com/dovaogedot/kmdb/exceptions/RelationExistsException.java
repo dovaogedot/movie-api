@@ -3,12 +3,12 @@ package com.dovaogedot.kmdb.exceptions;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-
 /**
- * Unable to delete entity due to it having relationship with one or more entities
+ * Unable to delete entity due to it having relationship with one or more
+ * entities
  */
 public class RelationExistsException extends RuntimeException {
-    
+
     private RelationExistsException(String message) {
         super(message);
     }
@@ -17,15 +17,14 @@ public class RelationExistsException extends RuntimeException {
      * Constructs exception message based on entity name and number of relations
      * 
      * @param thisResourceName name describing entity
-     * @param relationsCount existing relations and their count
+     * @param relationsCount   existing relations and their count
      */
     public RelationExistsException(String thisResourceName, Map<String, Integer> relationsCount) {
         this("Cannot delete " + thisResourceName + " because it has "
-            + relationsCount.entrySet().stream()
-                    .map(e -> "" + e.getValue() + " associated " + e.getKey())
-                    .collect(Collectors.joining(" and "))
-            + "."
-        );
+                + relationsCount.entrySet().stream()
+                        .map(e -> "" + e.getValue() + " associated " + e.getKey())
+                        .collect(Collectors.joining(" and "))
+                + ".");
     }
 
     public RelationExistsException() {

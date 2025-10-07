@@ -18,21 +18,21 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-
 @Entity
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor
 public class Actor extends BaseEntity<Long> {
-    
+
     @NotNull(groups = Post.class)
     @NotBlank
     private String name;
-    
+
     @NotNull(groups = Post.class)
     private LocalDate birthDate;
-    
+
     // relations
-    
+
     @JsonIgnore
     @ManyToMany(mappedBy = "actors")
     private final Set<Movie> movies = new HashSet<>();
@@ -53,7 +53,7 @@ public class Actor extends BaseEntity<Long> {
     @PreRemove
     public void preRemove() {
         var relations = new HashMap<String, Integer>();
-        
+
         if (!movies.isEmpty()) {
             relations.put("movies", movies.size());
         }

@@ -9,7 +9,6 @@ import org.mapstruct.factory.Mappers;
 import com.dovaogedot.kmdb.mapping.MovieMapper;
 import com.dovaogedot.kmdb.model.Movie;
 
-
 /**
  * MapStruct implementation of {@link MovieMapper} interface
  */

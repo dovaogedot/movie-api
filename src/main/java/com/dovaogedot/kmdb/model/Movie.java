@@ -21,9 +21,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-
 @Entity
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor
 public class Movie extends BaseEntity<Long> {
 
@@ -77,7 +77,7 @@ public class Movie extends BaseEntity<Long> {
     @PreRemove
     public void preRemove() {
         var relations = new HashMap<String, Integer>();
-        
+
         if (!actors.isEmpty()) {
             relations.put("actors", actors.size());
         }

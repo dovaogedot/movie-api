@@ -8,10 +8,6 @@ import com.dovaogedot.kmdb.exceptions.ConflictingResourceException;
 import com.dovaogedot.kmdb.mapping.impl.GenreMapperImpl;
 import com.dovaogedot.kmdb.model.Genre;
 
-
-/**
- * Service for managing {@link Genre} entities
- */
 @Service
 public class GenreServiceImpl extends BaseServiceImpl<Genre, Long> implements GenreService {
 
@@ -33,12 +29,12 @@ public class GenreServiceImpl extends BaseServiceImpl<Genre, Long> implements Ge
             var id = conflictingEntity.get().getId();
             throw new ConflictingResourceException(id, "Genre with this name already exists");
         }
-
         return super.save(genre);
     }
 
     /**
-     * @throws ConflictingResourceException if genre with updated name already exists
+     * @throws ConflictingResourceException if genre with updated name already
+     *                                      exists
      */
     @Override
     public Genre updateById(Long genreId, Genre updates) {
@@ -51,7 +47,6 @@ public class GenreServiceImpl extends BaseServiceImpl<Genre, Long> implements Ge
                         throw new ConflictingResourceException(id, "Genre with this name already exists");
                     });
         }
-
         return super.update(genre, updates);
     }
 

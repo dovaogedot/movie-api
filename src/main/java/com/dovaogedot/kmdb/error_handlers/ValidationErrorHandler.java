@@ -12,20 +12,19 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import jakarta.validation.ConstraintViolationException;
 
-
 /**
  * Handles validation errors
  */
 @RestControllerAdvice
 public class ValidationErrorHandler {
-    
+
     /**
-     * Handles {@link ConstraintViolationException} when managing entities 
+     * Handles {@link ConstraintViolationException} when managing entities
      * and {@link MethodArgumentNotValidException} when processing requests
      */
     @ExceptionHandler({
-        ConstraintViolationException.class,
-        MethodArgumentNotValidException.class
+            ConstraintViolationException.class,
+            MethodArgumentNotValidException.class
     })
     public ResponseEntity<String> handleConstraintViolation(Exception ex) {
         var violations = createConstraintViolationDetails(ex);
@@ -39,14 +38,14 @@ public class ValidationErrorHandler {
      * 
      * @param property the name of property or field which caused validation error
      * @param received the invalid state received
-     * @param reason why the received state is not valid
+     * @param reason   why the received state is not valid
      */
     record ConstraintViolationDetail(
-        String property,
-        Object received,
-        String reason) {
+            String property,
+            Object received,
+            String reason) {
     }
-    
+
     /**
      * Creates 409 response with list of validation error details
      * 
@@ -55,8 +54,8 @@ public class ValidationErrorHandler {
      */
     private ResponseEntity<String> createResponse(List<ConstraintViolationDetail> errors) {
         var problem = ProblemDetail.forStatusAndDetail(
-            HttpStatus.BAD_REQUEST,
-            "Object validation failed. See 'violations' for more details");
+                HttpStatus.BAD_REQUEST,
+                "Object validation failed. See 'violations' for more details");
         problem.setProperty("violations", errors);
 
         return ResponseEntity.of(problem).build();
@@ -68,40 +67,38 @@ public class ValidationErrorHandler {
      * @param exception exception containing validation errors
      * @return list of error details
      * 
-     * @implNote handles only {@link ConstraintViolationException} and {@link MethodArgumentNotValidException}
+     * @implNote handles only {@link ConstraintViolationException} and
+     *           {@link MethodArgumentNotValidException}
      * 
      * @throws IllegalArgumentException if unsupported exception type was given
      */
     private List<ConstraintViolationDetail> createConstraintViolationDetails(Exception exception) {
         return switch (exception) {
 
-            case ConstraintViolationException ex -> 
+            case ConstraintViolationException ex ->
                 ex.getConstraintViolations().stream()
-                    .map(v -> new ConstraintViolationDetail(
-                        v.getPropertyPath().toString(),
-                        v.getInvalidValue(),
-                        v.getMessage()
-                    ))
-                    .toList();
+                        .map(v -> new ConstraintViolationDetail(
+                                v.getPropertyPath().toString(),
+                                v.getInvalidValue(),
+                                v.getMessage()))
+                        .toList();
 
             case MethodArgumentNotValidException ex ->
                 ex.getAllErrors().stream()
-                    .map(e -> switch (e) {
-                        case FieldError fe -> new ConstraintViolationDetail(
-                            fe.getField(),
-                            fe.getRejectedValue(),
-                            fe.getDefaultMessage()
-                        );
-                        default -> new ConstraintViolationDetail(
-                            e.getObjectName(),
-                            e.getCode(),
-                            e.getDefaultMessage()
-                        );
-                    })
-                    .toList();
+                        .map(e -> switch (e) {
+                            case FieldError fe -> new ConstraintViolationDetail(
+                                    fe.getField(),
+                                    fe.getRejectedValue(),
+                                    fe.getDefaultMessage());
+                            default -> new ConstraintViolationDetail(
+                                    e.getObjectName(),
+                                    e.getCode(),
+                                    e.getDefaultMessage());
+                        })
+                        .toList();
 
             // should never happen
-            default -> 
+            default ->
                 throw new IllegalArgumentException("Unexpected exception type: " + exception.getClass().getName());
         };
     }
