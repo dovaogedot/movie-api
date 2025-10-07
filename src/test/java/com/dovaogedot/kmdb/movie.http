@@ -44,7 +44,7 @@ GET {{baseurl}}?year=2021
 
 
 
-GET {{baseurl}}/14/genres
+GET {{baseurl}}/7/genres
 ###
 
 POST {{baseurl}}/7/genres

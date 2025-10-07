@@ -41,8 +41,9 @@ public class FillController {
         Genre comedy = new Genre("Comedy");
         Genre sciFi = new Genre("Sci-Fi");
         Genre thriller = new Genre("Thriller");
+        Genre fantasy = new Genre("Fantasy");
 
-        List.of(action, drama, comedy, sciFi, thriller)
+        List.of(action, drama, comedy, sciFi, thriller, fantasy)
                 .stream()
                 .map(genreService::save)
                 .toList();
@@ -70,11 +71,14 @@ public class FillController {
         Actor robertPattinson = new Actor("Robert Pattinson", LocalDate.of(1986, 5, 13));
         Actor christianBale = new Actor("Christian Bale", LocalDate.of(1974, 1, 30));
         Actor heathLedger = new Actor("Heath Ledger", LocalDate.of(1979, 4, 4));
+        Actor danielRadcliffe = new Actor("Daniel Radcliffe", LocalDate.of(1989, 7, 23));
+        Actor zendaya = new Actor("Zendaya", LocalDate.of(1996, 9, 1));
 
         List.of(tomCruise, leonardoDiCaprio, mattDamon, ryanGosling, emmaStone, margotRobbie,
                 joaquinPhoenix, timotheeChalamet, scarlettJohansson, anneHathaway, chrisPratt,
                 danielCraig, michelleYeoh, jesseEisenberg, florencePugh, anaDeArmas, amyAdams,
-                jeremyRenner, johnDavidWashington, robertPattinson, christianBale, heathLedger)
+                jeremyRenner, johnDavidWashington, robertPattinson, christianBale, heathLedger, 
+                danielRadcliffe, zendaya)
                 .stream()
                 .map(actorService::save)
                 .toList();
@@ -100,10 +104,13 @@ public class FillController {
         Movie niceGuys = new Movie("The Nice Guys", 2016, 116);
         Movie everythingEverywhere = new Movie("Everything Everywhere All at Once", 2022, 139);
         Movie dune = new Movie("Dune", 2021, 155);
+        Movie gobletOfFire = new Movie("Harry Potter and the Goblet of Fire", 2005, 157);
+        Movie prisonerOfAzkaban = new Movie("Harry Potter and the Prisoner of Azkaban", 2004, 142);
+        Movie sorcerersStone = new Movie("Harry Potter and the Sorcerer's Stone", 2001, 152);
 
         var movies = List.of(edgeOfTomorrow, grandBudapest, inception, theMartian, parasite, knivesOut, madMax,
                 arrival, interstellar, joker, guardians, tenet, darkKnight, superbad, socialNetwork,
-                getOut, bladeRunner2049, niceGuys, everythingEverywhere, dune)
+                getOut, bladeRunner2049, niceGuys, everythingEverywhere, dune, gobletOfFire, prisonerOfAzkaban, sorcerersStone)
                 .stream()
                 .map(movieService::save)
                 .toList();
@@ -128,7 +135,11 @@ public class FillController {
                 Map.entry(bladeRunner2049, List.of(sciFi, drama)),
                 Map.entry(niceGuys, List.of(action, comedy)),
                 Map.entry(everythingEverywhere, List.of(sciFi, comedy, drama)),
-                Map.entry(dune, List.of(sciFi, action)));
+                Map.entry(dune, List.of(sciFi, action)),
+                Map.entry(gobletOfFire, List.of(fantasy)),
+                Map.entry(prisonerOfAzkaban, List.of(fantasy)),
+                Map.entry(sorcerersStone, List.of(fantasy))
+                );
 
         Map<Movie, List<Actor>> movieActors = Map.ofEntries(
                 Map.entry(edgeOfTomorrow, List.of(tomCruise, emmaStone)),
@@ -150,7 +161,11 @@ public class FillController {
                 Map.entry(bladeRunner2049, List.of(ryanGosling)),
                 Map.entry(niceGuys, List.of(ryanGosling, margotRobbie)),
                 Map.entry(everythingEverywhere, List.of(michelleYeoh)),
-                Map.entry(dune, List.of(timotheeChalamet, florencePugh)));
+                Map.entry(dune, List.of(timotheeChalamet, florencePugh, zendaya)),
+                Map.entry(gobletOfFire, List.of(danielRadcliffe, robertPattinson)),
+                Map.entry(prisonerOfAzkaban, List.of(danielRadcliffe)),
+                Map.entry(sorcerersStone, List.of(danielRadcliffe))
+                );
 
         movies.forEach(movie -> {
             var actorIds = movieActors.get(movie).stream().map(Actor::getId).toList();
