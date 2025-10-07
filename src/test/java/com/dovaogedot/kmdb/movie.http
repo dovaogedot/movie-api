@@ -33,7 +33,7 @@ DELETE {{baseurl}}/7
 
 
 
-GET {{baseurl}}?genreId=3
+GET {{baseurl}}?genre=3
 ###
 
 GET {{baseurl}}?actorId=3

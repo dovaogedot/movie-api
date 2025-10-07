@@ -7,7 +7,9 @@ import java.util.Set;
 
 import com.dovaogedot.kmdb.dto.groups.Post;
 import com.dovaogedot.kmdb.exceptions.RelationExistsException;
+import com.dovaogedot.kmdb.utils.ISO8601LocalDateDeserializer;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
@@ -29,6 +31,7 @@ public class Actor extends BaseEntity<Long> {
     private String name;
 
     @NotNull(groups = Post.class)
+    @JsonDeserialize(using = ISO8601LocalDateDeserializer.class)
     private LocalDate birthDate;
 
     // relations

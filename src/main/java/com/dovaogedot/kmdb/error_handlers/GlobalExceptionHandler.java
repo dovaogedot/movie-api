@@ -1,6 +1,5 @@
 package com.dovaogedot.kmdb.error_handlers;
 
-import org.springframework.boot.web.servlet.error.ErrorController;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +16,7 @@ import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
  * Handles errors
  */
 @RestControllerAdvice
-public class GlobalExceptionHandler implements ErrorController {
+public class GlobalExceptionHandler {
 
     /**
      * When a request is made to url that does not exist.
