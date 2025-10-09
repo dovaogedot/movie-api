@@ -5,17 +5,12 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.dovaogedot.kmdb.dto.groups.Post;
-import com.dovaogedot.kmdb.exceptions.RelationExistsException;
-import com.dovaogedot.kmdb.utils.ISO8601LocalDateDeserializer;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.dovaogedot.kmdb.exception.RelationExistsException;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.PreRemove;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -24,28 +19,16 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Actor extends BaseEntity<Long> {
+public class Actor extends BaseEntity {
 
-    @NotNull(groups = Post.class)
-    @NotBlank
     private String name;
-
-    @NotNull(groups = Post.class)
-    @JsonDeserialize(using = ISO8601LocalDateDeserializer.class)
     private LocalDate birthDate;
 
-    // relations
-
-    @JsonIgnore
     @ManyToMany(mappedBy = "actors")
+    @OrderBy("title, releaseYear")
     private final Set<Movie> movies = new HashSet<>();
 
     //
-
-    public Actor(String name, LocalDate birthDate) {
-        this.name = name;
-        this.birthDate = birthDate;
-    }
 
     @Override
     public void clearRelations() {

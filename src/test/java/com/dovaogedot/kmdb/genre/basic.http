@@ -1,0 +1,30 @@
+@baseurl = http://localhost:8080/api/genres
+
+
+POST {{baseurl}}
+Content-Type: application/json
+
+{
+    "name": "e2qas"
+}
+
+
+###
+GET {{baseurl}}
+
+
+###
+GET {{baseurl}}/3
+
+
+###
+PATCH {{baseurl}}/3
+Content-Type: application/json
+
+{
+    
+}
+
+
+###
+DELETE {{baseurl}}/3?force=true

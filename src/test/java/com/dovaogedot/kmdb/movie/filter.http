@@ -1,0 +1,13 @@
+@baseurl = http://localhost:8080/api/movies
+
+
+###
+GET {{baseurl}}?genre=3
+
+
+###
+GET {{baseurl}}?actor=3
+
+
+###
+GET {{baseurl}}?year=2021

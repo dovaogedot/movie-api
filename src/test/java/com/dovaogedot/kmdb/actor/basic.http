@@ -1,0 +1,39 @@
+@baseurl = http://localhost:8080/api/actors
+
+
+POST {{baseurl}}
+Content-Type: application/json
+
+{
+    "name": "2",
+    "birthDate": "2992-221-22"
+}
+
+
+###
+GET {{baseurl}}
+
+
+###
+GET {{baseurl}}/24
+
+
+###
+GET {{baseurl}}?name=maTt dAmon
+
+
+###
+GET {{baseurl}}/search?name=ar
+
+
+###
+PATCH {{baseurl}}/24
+Content-Type: application/json
+
+{
+   "id": 21
+}
+
+
+###
+DELETE {{baseurl}}/25

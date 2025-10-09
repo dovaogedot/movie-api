@@ -1,4 +1,4 @@
-@baseurl = http://localhost:8080/fill
+@baseurl = http://localhost:8080/api/fill
 
 
 POST {{baseurl}}

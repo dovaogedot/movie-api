@@ -1,0 +1,60 @@
+@baseurl = http://localhost:8080/api/movies
+
+
+###
+POST {{baseurl}}
+Content-Type: application/json
+
+{
+    "title": "a",
+    "releaseYear": 2001,
+    "duration": 125,
+    "genres": [1, 5],
+    "actors": [1, 4]
+}
+
+
+###
+GET {{baseurl}}
+
+
+###
+GET {{baseurl}}?page=a&size=s&sort=releaseYear,desc
+
+
+###
+GET {{baseurl}}/12
+
+
+###
+PATCH {{baseurl}}/12
+Content-Type: application/json
+
+{
+    "genres": [
+        { "op": "clear"},
+        { "op": "add", "ids": [2, 4, 5] },
+        { "op": "remove", "ids": [5] },
+        { "op": "add", "ids": [1] },
+        { "op": "xor", "ids": [4] }
+   ]
+}
+
+
+###
+DELETE {{baseurl}}/4
+
+###
+DELETE {{baseurl}}/12?force=true
+
+
+###
+GET {{baseurl}}/7/genres
+
+
+###
+GET {{baseurl}}/5/actors
+
+
+###
+GET {{baseurl}}/search?title=guy
