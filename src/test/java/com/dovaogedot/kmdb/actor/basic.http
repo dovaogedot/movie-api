@@ -5,8 +5,8 @@ POST {{baseurl}}
 Content-Type: application/json
 
 {
-    "name": "2",
-    "birthDate": "2992-221-22"
+    "name": "",
+    "birthDate": "2992-11-22"
 }
 
 

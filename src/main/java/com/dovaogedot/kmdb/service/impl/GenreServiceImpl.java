@@ -10,7 +10,10 @@ import com.dovaogedot.kmdb.mapping.GenreMapper;
 import com.dovaogedot.kmdb.model.Genre;
 import com.dovaogedot.kmdb.service.GenreService;
 
+import jakarta.transaction.Transactional;
+
 @Service
+@Transactional
 public class GenreServiceImpl extends BaseServiceImpl<Genre, GenreCreate, GenreGet, GenreUpdate> implements GenreService {
 
     @Autowired private GenreMapper genreMapper;

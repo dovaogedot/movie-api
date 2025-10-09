@@ -16,7 +16,10 @@ import com.dovaogedot.kmdb.repository.ActorRepository;
 import com.dovaogedot.kmdb.repository.MovieRepository;
 import com.dovaogedot.kmdb.service.ActorService;
 
+import jakarta.transaction.Transactional;
+
 @Service
+@Transactional
 public class ActorServiceImpl extends BaseServiceImpl<Actor, ActorCreate, ActorGet, ActorUpdate> implements ActorService {
 
     @Autowired private ActorRepository actorRepository;

@@ -2,9 +2,12 @@ package com.dovaogedot.kmdb;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.web.config.EnableSpringDataWebSupport;
+import org.springframework.data.web.config.EnableSpringDataWebSupport.PageSerializationMode;
 
 @SpringBootApplication
-public class KmdbApplication {
+@EnableSpringDataWebSupport(pageSerializationMode = PageSerializationMode.VIA_DTO)
+class KmdbApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(KmdbApplication.class, args);

@@ -6,7 +6,7 @@ POST {{baseurl}}
 Content-Type: application/json
 
 {
-    "title": "a",
+    "title": "",
     "releaseYear": 2001,
     "duration": 125,
     "genres": [1, 5],
@@ -33,7 +33,7 @@ Content-Type: application/json
 {
     "genres": [
         { "op": "clear"},
-        { "op": "add", "ids": [2, 4, 5] },
+        { "op": "add", "ids": [222, 4, 5] },
         { "op": "remove", "ids": [5] },
         { "op": "add", "ids": [1] },
         { "op": "xor", "ids": [4] }

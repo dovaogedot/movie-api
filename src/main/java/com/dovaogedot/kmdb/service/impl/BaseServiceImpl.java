@@ -10,12 +10,14 @@ import org.springframework.stereotype.Service;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
 
 import com.dovaogedot.kmdb.model.BaseEntity;
 import com.dovaogedot.kmdb.repository.BaseRepository;
 import com.dovaogedot.kmdb.service.BaseService;
 
 @Service
+@Transactional
 public abstract class BaseServiceImpl<T extends BaseEntity, CreateT, ReadT, UpdateT>
         implements BaseService<CreateT, ReadT, UpdateT> {
 
