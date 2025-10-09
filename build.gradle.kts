@@ -2,16 +2,41 @@ plugins {
 	java
 	id("org.springframework.boot") version "3.5.6"
 	id("io.spring.dependency-management") version "1.1.7"
+    `maven-publish`
 }
 
 group = "com.dovaogedot"
-version = "0.0.1-SNAPSHOT"
+version = "1.0.0"
 description = "REST API for managing a movie database"
 
 java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(21)
 	}
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+            
+            groupId = "com.dovaogedot"
+            artifactId = "kmdb"
+            version = "1.0.0"
+            
+            pom {
+                name.set("KMDB")
+                description.set("REST API for managing a movie database")
+            }
+        }
+    }
+}
+
+tasks.register<Copy>("copyPom") {
+    dependsOn("generatePomFileForMavenPublication")
+    from("build/publications/maven/pom-default.xml")
+    into(".")
+    rename("pom-default.xml", "pom.xml")
 }
 
 repositories {
