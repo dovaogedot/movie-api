@@ -2,6 +2,8 @@ package com.dovaogedot.kmdb.exception;
 
 import java.io.IOException;
 
+import com.fasterxml.jackson.annotation.JsonIncludeProperties;
+
 import lombok.Getter;
 
 /**
@@ -11,8 +13,9 @@ import lombok.Getter;
  * @param reason   why the provided value is not valid
  */
 @Getter
+@JsonIncludeProperties({ "property", "reason" })
 public class InvalidPropertyException extends IOException {
-    
+
     /**
      * Name of the property or field that caused the exception.
      */
