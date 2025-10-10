@@ -29,7 +29,6 @@ public class GenreDTO {
      * DTO for creating {@link Genre} objects.
      */
     @Getter
-    @Setter
     @NoArgsConstructor
     public static class GenreCreate {
         @Null(message = "id must not be provided")
@@ -46,6 +45,7 @@ public class GenreDTO {
     /**
      * DTO for updating {@link Genre} objects.
      */
+    @Getter
     public static class GenreUpdate {
         @Null(message = "id must not be provided")
         Long id;

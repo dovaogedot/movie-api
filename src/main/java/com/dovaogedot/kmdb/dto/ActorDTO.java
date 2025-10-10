@@ -34,7 +34,6 @@ public class ActorDTO {
      * DTO for creating {@link Actor} objects.
      */
     @Getter
-    @Setter
     @NoArgsConstructor
     public static class ActorCreate {
         @Null(message = "id must not be provided")
@@ -56,6 +55,7 @@ public class ActorDTO {
     /**
      * DTO for updating {@link Actor} objects.
      */
+    @Getter
     public static class ActorUpdate {
         @Null(message = "id must not be provided")
         Long id;

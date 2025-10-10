@@ -22,8 +22,8 @@ public class MovieDTO {
     /**
      * DTO for presenting {@link Movie} objects.
      */
-    @Getter
     @Setter
+    @Getter
     public static class MovieGet {
         Long id;
         String title;

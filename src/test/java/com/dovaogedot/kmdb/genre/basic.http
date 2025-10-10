@@ -16,13 +16,12 @@ GET {{baseurl}}
 ###
 GET {{baseurl}}/3
 
-
 ###
 PATCH {{baseurl}}/3
 Content-Type: application/json
 
 {
-    
+    "name": "a22aa"
 }
 
 
