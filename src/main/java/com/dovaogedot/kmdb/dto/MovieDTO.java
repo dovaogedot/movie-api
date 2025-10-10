@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Null;
 import jakarta.validation.constraints.Pattern;
@@ -12,7 +14,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * DTOs for {@link Movie}.
+ */
 public class MovieDTO {
+
+    /**
+     * DTO for presenting {@link Movie} objects.
+     */
     @Getter
     @Setter
     public static class MovieGet {
@@ -24,6 +33,9 @@ public class MovieDTO {
         List<String> actors;
     }
 
+    /**
+     * DTO for creating {@link Movie} objects.
+     */
     @Getter
     @NoArgsConstructor
     public static class MovieCreate {
@@ -61,6 +73,9 @@ public class MovieDTO {
         }
     }
 
+    /**
+     * DTO for updating {@link Movie} objects.
+     */
     @Getter
     public static class MovieUpdate {
         @Null(message = "id must not be provided")
@@ -75,15 +90,11 @@ public class MovieDTO {
         @Positive
         Integer duration;
 
-        List<@NotNull CollectionMutation> genres = new ArrayList<>();
-        List<@NotNull CollectionMutation> actors = new ArrayList<>();
+        @JsonProperty("genres")
+        List<@NotNull CollectionMutation> genreMutations = new ArrayList<>();
 
-        public List<CollectionMutation> getGenreOperations() {
-            return genres;
-        }
-
-        public List<CollectionMutation> getActorOperations() {
-            return actors;
-        }
+        @JsonProperty("actors")
+        List<@NotNull CollectionMutation> actorMutations = new ArrayList<>();
     }
+    
 }

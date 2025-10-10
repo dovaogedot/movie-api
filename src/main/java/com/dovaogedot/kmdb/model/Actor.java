@@ -15,18 +15,21 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Actor entity.
+ */
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
 public class Actor extends BaseEntity {
 
-    private String name;
-    private LocalDate birthDate;
+    String name;
+    LocalDate birthDate;
 
     @ManyToMany(mappedBy = "actors")
     @OrderBy("title, releaseYear")
-    private final Set<Movie> movies = new HashSet<>();
+    final Set<Movie> movies = new HashSet<>();
 
     //
 
@@ -48,4 +51,5 @@ public class Actor extends BaseEntity {
             throw new RelationExistsException("actor '" + name + "'", relations);
         }
     }
+
 }

@@ -11,7 +11,7 @@ public class ConflictingResourceException extends RuntimeException {
      * Id of resource with which conflict occured.
      */
     @Getter
-    private final long otherResourceId;
+    final long otherResourceId;
 
     /**
      * @param otherResourceId id of resource with which conflict occured

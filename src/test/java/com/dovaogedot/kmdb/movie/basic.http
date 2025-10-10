@@ -6,7 +6,7 @@ POST {{baseurl}}
 Content-Type: application/json
 
 {
-    "title": "",
+    "title": "Agg",
     "releaseYear": 2001,
     "duration": 125,
     "genres": [1, 5],
@@ -23,20 +23,17 @@ GET {{baseurl}}?page=a&size=s&sort=releaseYear,desc
 
 
 ###
-GET {{baseurl}}/12
+GET {{baseurl}}/34
 
 
 ###
-PATCH {{baseurl}}/12
+PATCH {{baseurl}}/34
 Content-Type: application/json
 
 {
+    "title": "Egg",
     "genres": [
-        { "op": "clear"},
-        { "op": "add", "ids": [222, 4, 5] },
-        { "op": "remove", "ids": [5] },
-        { "op": "add", "ids": [1] },
-        { "op": "xor", "ids": [4] }
+        { "op": "add", "ids": [2, 4, 5] }
    ]
 }
 

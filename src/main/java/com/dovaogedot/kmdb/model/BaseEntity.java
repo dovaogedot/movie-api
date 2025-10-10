@@ -15,10 +15,11 @@ public abstract class BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Getter
-    private long id;
+    long id;
 
     /**
      * Breaks all associations with other entities.
      */
     public abstract void clearRelations();
+
 }

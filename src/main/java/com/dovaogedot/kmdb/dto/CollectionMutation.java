@@ -9,8 +9,15 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Getter;
 
+/**
+ * Represents a mutation to be applied to a collection of items.
+ */
 @Getter
 public class CollectionMutation {
+
+    /**
+     * Supported mutation operations.
+     */
     public enum Operation {
         @JsonProperty("add")
         ADD,
@@ -27,8 +34,9 @@ public class CollectionMutation {
 
     @JsonProperty("op")
     @NotNull
-    private Operation operation;
+    Operation operation;
     
     @NotNull
-    private Set<@Positive Long> ids = new HashSet<>();
+    Set<@Positive Long> ids = new HashSet<>();
+
 }

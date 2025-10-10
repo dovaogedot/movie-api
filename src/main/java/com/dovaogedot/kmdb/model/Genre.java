@@ -14,17 +14,20 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Genre entity.
+ */
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
 public class Genre extends BaseEntity {
 
-    private String name;
+    String name;
 
     @ManyToMany(mappedBy = "genres")
     @OrderBy("title, releaseYear")
-    private Set<Movie> movies = new HashSet<>();
+    Set<Movie> movies = new HashSet<>();
 
     //
 
@@ -46,4 +49,5 @@ public class Genre extends BaseEntity {
             throw new RelationExistsException("genre '" + name + "'", relations);
         }
     }
+
 }

@@ -9,8 +9,8 @@ import com.dovaogedot.kmdb.dto.ActorDTO.ActorCreate;
 import com.dovaogedot.kmdb.dto.ActorDTO.ActorGet;
 import com.dovaogedot.kmdb.dto.ActorDTO.ActorUpdate;
 import com.dovaogedot.kmdb.dto.MovieDTO.MovieGet;
-import com.dovaogedot.kmdb.mapping.ActorMapper;
-import com.dovaogedot.kmdb.mapping.MovieMapper;
+import com.dovaogedot.kmdb.mapping.impl.ActorMapperImpl;
+import com.dovaogedot.kmdb.mapping.impl.MovieMapperImpl;
 import com.dovaogedot.kmdb.model.Actor;
 import com.dovaogedot.kmdb.repository.ActorRepository;
 import com.dovaogedot.kmdb.repository.MovieRepository;
@@ -18,23 +18,30 @@ import com.dovaogedot.kmdb.service.ActorService;
 
 import jakarta.transaction.Transactional;
 
+/**
+ * Implementation of the {@link ActorService} interface.
+ */
 @Service
 @Transactional
-public class ActorServiceImpl extends BaseServiceImpl<Actor, ActorCreate, ActorGet, ActorUpdate> implements ActorService {
+public class ActorServiceImpl extends BaseServiceImpl<Actor, ActorCreate, ActorGet, ActorUpdate>
+        implements ActorService {
 
-    @Autowired private ActorRepository actorRepository;
-    @Autowired private MovieRepository movieRepository;
-    @Autowired private ActorMapper actorMapper;
-    @Autowired private MovieMapper movieMapper;
-
+    @Autowired
+    private ActorRepository actorRepository;
+    @Autowired
+    private MovieRepository movieRepository;
+    @Autowired
+    private ActorMapperImpl actorMapper;
+    @Autowired
+    private MovieMapperImpl movieMapper;
 
     @Override
-    protected Actor create(ActorCreate data) {
+    protected Actor fromDto(ActorCreate data) {
         return actorMapper.fromDto(data);
     }
 
     @Override
-    protected ActorGet read(Actor data) {
+    protected ActorGet toDto(Actor data) {
         return actorMapper.toDto(data);
     }
 

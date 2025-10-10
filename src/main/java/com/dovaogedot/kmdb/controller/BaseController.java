@@ -21,13 +21,26 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * Basic REST conroller for api calls to manage KMDB.
+ * <p>
+ * Provides following methods:
+ * <ul>
+ * <li>/post - creates a new entity
+ * <li>/get - retrieves a page of entities
+ * <li>/get/{id} - retrieves an entity by id
+ * <li>/patch/{id} - updates an existing entity
+ * <li>/delete/{id} - deletes an existing entity
+ * </ul>
+ * 
+ * @param <TPost>  the type of the request body for POST method
+ * @param <TGet>   the type of the response body for GET method
+ * @param <TPatch> the type of the request body for PATCH method
  */
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
-public abstract class BaseController<CreateT, ReadT, UpdateT> {
+public abstract class BaseController<TPost, TGet, TPatch> {
 
-    private final BaseService<CreateT, ReadT, UpdateT> service;
+    private final BaseService<TPost, TGet, TPatch> service;
 
     /**
      * Creates an entity.
@@ -37,7 +50,7 @@ public abstract class BaseController<CreateT, ReadT, UpdateT> {
      */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ReadT post(@RequestBody @Valid CreateT entity) {
+    public TGet post(@RequestBody @Valid TPost entity) {
         return service.save(entity);
     }
 
@@ -48,7 +61,7 @@ public abstract class BaseController<CreateT, ReadT, UpdateT> {
      */
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public Page<ReadT> get(Pageable pageable) {
+    public Page<TGet> get(Pageable pageable) {
         return service.findAll(pageable);
     }
 
@@ -56,11 +69,11 @@ public abstract class BaseController<CreateT, ReadT, UpdateT> {
      * Retrieves an entity by its ID.
      * 
      * @param id the ID of the entity
-     * @return the entity
+     * @return the entity with the specified ID
      */
     @GetMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public ReadT get(@PathVariable long id) {
+    public TGet getById(@PathVariable long id) {
         return service.findById(id);
     }
 
@@ -73,9 +86,9 @@ public abstract class BaseController<CreateT, ReadT, UpdateT> {
      */
     @PatchMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public ReadT patch(
+    public TGet patch(
             @PathVariable long id,
-            @RequestBody @Valid UpdateT entity) {
+            @RequestBody @Valid TPatch entity) {
         return service.updateById(id, entity);
     }
 
@@ -91,7 +104,6 @@ public abstract class BaseController<CreateT, ReadT, UpdateT> {
     public void delete(
             @PathVariable long id,
             @RequestParam(defaultValue = "false") boolean force) {
-
         if (force) {
             service.deleteByIdForce(id);
         } else {

@@ -8,9 +8,15 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
+/**
+ * Handles exceptions related to URL parameters.
+ */
 @RestControllerAdvice
 public class UrlExceptionsHandler {
 
+    /**
+     * When a query parameter has an invalid type.
+     */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<String> handleMethodArgumentTypeMismatch(MethodArgumentTypeMismatchException ex) {
         var problem = ProblemDetail.forStatusAndDetail(

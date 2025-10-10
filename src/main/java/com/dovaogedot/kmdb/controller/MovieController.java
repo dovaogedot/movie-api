@@ -51,10 +51,10 @@ public class MovieController extends BaseController<MovieCreate, MovieGet, Movie
     }
 
     /**
-     * Retrieves movies in which an actor starred.
+     * Retrieves movies in which an actor with give id has starred.
      * 
      * @param actor actor id
-     * @return page of movies in which an actor starred
+     * @return page of movies in which an actor has starred
      */
     @GetMapping(params = "actor")
     public Page<MovieGet> getByActor(@RequestParam long actor, Pageable page) {
@@ -62,10 +62,10 @@ public class MovieController extends BaseController<MovieCreate, MovieGet, Movie
     }
 
     /**
-     * Retrieves actors associated with a movie.
+     * Retrieves actors which have starred in a movie with given id.
      * 
      * @param id movie id
-     * @return actors associated with the movie
+     * @return actors which have starred in the movie
      */
     @GetMapping("/{id}/actors")
     public Page<ActorGet> getActors(@PathVariable long id, Pageable page) {
@@ -73,10 +73,10 @@ public class MovieController extends BaseController<MovieCreate, MovieGet, Movie
     }
 
     /**
-     * Search movies by title containing provided string, case insensitive.
+     * Search movies by title containing provided text, case insensitive.
      *
-     * @param title movie title
-     * @return page of movies matching the given title
+     * @param title text to search
+     * @return page of movies matching the given text in their title
      */
     @GetMapping("/search")
     public Page<MovieGet> searchByTitle(@RequestParam String title, Pageable page) {

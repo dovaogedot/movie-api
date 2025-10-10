@@ -13,11 +13,14 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException;
 
 /**
- * Handles validation errors
+ * Handles errors related to parsing request bodies.
  */
 @RestControllerAdvice
 public class JsonExceptionsHandler {
 
+    /**
+     * When invalid value for a property is provided.
+     */
     @ExceptionHandler(JsonMappingException.class)
     public ResponseEntity<String> handleHttpMessageNotReadable(JsonMappingException ex) {
         var field = ex.getPath().stream()
@@ -35,6 +38,9 @@ public class JsonExceptionsHandler {
         return ResponseEntity.of(problem).build();
     }
 
+    /**
+     * When provided JSON is not valid.
+     */
     @ExceptionHandler(JsonParseException.class)
     public ResponseEntity<String> handleHttpMessageNotReadable(JsonParseException ex) {
         var problem = ProblemDetail.forStatusAndDetail(
@@ -45,6 +51,9 @@ public class JsonExceptionsHandler {
         return ResponseEntity.of(problem).build();
     }
 
+    /**
+     * When provided JSON contains an unknown property.
+     */
     @ExceptionHandler(UnrecognizedPropertyException.class)
     public ResponseEntity<String> handleDeserializationException(UnrecognizedPropertyException ex) {
         var property = ex.getPath().getLast().getFieldName();

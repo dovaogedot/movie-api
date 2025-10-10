@@ -19,7 +19,7 @@ import com.dovaogedot.kmdb.exception.InvalidPropertyException;
 public class ValidationExceptionsHandler {
 
     /**
-     * When validating DTOs.
+     * When validating DTOs with <code>@Valid</code> annotations.
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<String> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
@@ -42,7 +42,9 @@ public class ValidationExceptionsHandler {
         return ResponseEntity.of(problem).build();
     }
 
-
+    /**
+     * When manual validation failed.
+     */
     @ExceptionHandler(InvalidPropertyException.class)
     public ResponseEntity<String> handleInvalidProperty(InvalidPropertyException ex) {
         var problem = ProblemDetail.forStatusAndDetail(

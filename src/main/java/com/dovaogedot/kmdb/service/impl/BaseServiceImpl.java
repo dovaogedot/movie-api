@@ -16,10 +16,18 @@ import com.dovaogedot.kmdb.model.BaseEntity;
 import com.dovaogedot.kmdb.repository.BaseRepository;
 import com.dovaogedot.kmdb.service.BaseService;
 
+/**
+ * Base service implementation for CRUD operations.
+ *
+ * @param <T>       the type of the entity
+ * @param <TCreate> the type of the create DTO
+ * @param <TGet>    the type of the read DTO
+ * @param <TUpdate> the type of the update DTO
+ */
 @Service
 @Transactional
-public abstract class BaseServiceImpl<T extends BaseEntity, CreateT, ReadT, UpdateT>
-        implements BaseService<CreateT, ReadT, UpdateT> {
+public abstract class BaseServiceImpl<T extends BaseEntity, TCreate, TGet, TUpdate>
+        implements BaseService<TCreate, TGet, TUpdate> {
 
     @Autowired
     private BaseRepository<T> repository;
@@ -33,7 +41,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity, CreateT, ReadT, Upda
      * @param data DTO to map
      * @return entity mapped from DTO
      */
-    protected abstract T create(CreateT data);
+    protected abstract T fromDto(TCreate data);
 
     /**
      * Maps Entity to DTO.
@@ -41,7 +49,7 @@ public abstract class BaseServiceImpl<T extends BaseEntity, CreateT, ReadT, Upda
      * @param data entity to map
      * @return DTO mapped from entity
      */
-    protected abstract ReadT read(T data);
+    protected abstract TGet toDto(T data);
 
     /**
      * Updates entity with values from another entity. Does not save entity to
@@ -51,47 +59,47 @@ public abstract class BaseServiceImpl<T extends BaseEntity, CreateT, ReadT, Upda
      * @param updates entity with desired changes
      * @return updated entity
      */
-    protected abstract T update(T target, UpdateT updates);
+    protected abstract T update(T target, TUpdate updates);
 
     @Override
-    public ReadT save(CreateT data) {
-        var entity = create(data);
+    public TGet save(TCreate data) {
+        var entity = fromDto(data);
         var saved = repository.save(entity);
-        ReadT dto = read(saved);
+        TGet dto = toDto(saved);
         return dto;
     }
 
     @Override
-    public Page<ReadT> saveAll(List<CreateT> data) {
+    public Page<TGet> saveAll(List<TCreate> data) {
         var entities = data.stream()
-                .map(this::create)
+                .map(this::fromDto)
                 .toList();
         var saved = repository.saveAll(entities);
         var dtos = new PageImpl<>(saved)
-                .map(this::read);
+                .map(this::toDto);
         return dtos;
     }
 
     @Override
-    public Page<ReadT> findAll(Pageable pageable) {
+    public Page<TGet> findAll(Pageable pageable) {
         var page = repository.findAll(pageable);
-        var dtos = page.map(this::read);
+        var dtos = page.map(this::toDto);
         return dtos;
     }
 
     @Override
-    public ReadT findById(long id) {
+    public TGet findById(long id) {
         var entity = repository.findByIdOrThrow(id);
-        ReadT dto = read(entity);
+        TGet dto = toDto(entity);
         return dto;
     }
 
     @Override
-    public ReadT updateById(long id, UpdateT updatesData) {
+    public TGet updateById(long id, TUpdate updatesData) {
         var target = repository.findByIdOrThrow(id);
         var updated = update(target, updatesData);
         var saved = repository.save(updated);
-        ReadT dto = read(saved);
+        TGet dto = toDto(saved);
         return dto;
     }
 

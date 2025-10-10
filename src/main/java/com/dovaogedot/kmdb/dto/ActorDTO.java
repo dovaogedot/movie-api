@@ -11,31 +11,41 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * DTOs for {@link Actor}.
+ */
 public class ActorDTO {
+
     private static final String birthDateRegex = "^\\d{4}-\\d{2}-\\d{2}$";
 
+    /**
+     * DTO for presenting {@link Actor} objects.
+     */
     @Getter
     @Setter
     public static class ActorGet {
-        public long id;
-        public String name;
-        public LocalDate birthDate;
-        public List<String> movies;
+        long id;
+        String name;
+        LocalDate birthDate;
+        List<String> movies;
     }
 
+    /**
+     * DTO for creating {@link Actor} objects.
+     */
     @Getter
     @Setter
     @NoArgsConstructor
     public static class ActorCreate {
         @Null(message = "id must not be provided")
-        public Long id;
+        Long id;
 
         @NotBlank
-        public String name;
+        String name;
 
         @NotNull
         @Pattern(regexp = birthDateRegex, message = "must be in YYYY-MM-DD format")
-        public String birthDate;
+        String birthDate;
 
         public ActorCreate(String name, String birthDate) {
             this.name = name;
@@ -43,14 +53,18 @@ public class ActorDTO {
         }
     }
 
+    /**
+     * DTO for updating {@link Actor} objects.
+     */
     public static class ActorUpdate {
         @Null(message = "id must not be provided")
-        public Long id;
+        Long id;
 
         @Pattern(regexp = "^.*\\S.*$", message = "must contain at least one non-whitespace character")
-        public String name;
+        String name;
 
         @Pattern(regexp = birthDateRegex, message = "must be in YYYY-MM-DD format")
-        public String birthDate;
+        String birthDate;
     }
+
 }

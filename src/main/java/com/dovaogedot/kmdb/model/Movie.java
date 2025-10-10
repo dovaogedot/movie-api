@@ -17,15 +17,18 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Movie entity.
+ */
 @Entity
 @Getter
 @Setter
 @NoArgsConstructor
 public class Movie extends BaseEntity {
 
-    private String title;
-    private int releaseYear;
-    private int duration;
+    String title;
+    int releaseYear;
+    int duration;
 
     @ManyToMany
     @JoinTable(
@@ -33,7 +36,7 @@ public class Movie extends BaseEntity {
         joinColumns = @JoinColumn(name = "movie_id"),
         inverseJoinColumns = @JoinColumn(name = "genre_id"))
     @OrderBy("name")
-    private Set<Genre> genres = new HashSet<>();
+    Set<Genre> genres = new HashSet<>();
 
     @ManyToMany
     @JoinTable(
@@ -41,7 +44,7 @@ public class Movie extends BaseEntity {
         joinColumns = @JoinColumn(name = "movie_id"),
         inverseJoinColumns = @JoinColumn(name = "actor_id"))
     @OrderBy("name, birthDate")
-    private Set<Actor> actors = new HashSet<>();
+    Set<Actor> actors = new HashSet<>();
 
     //
 
@@ -70,4 +73,5 @@ public class Movie extends BaseEntity {
             throw new RelationExistsException("movie '" + title + "'", relations);
         }
     }
+
 }

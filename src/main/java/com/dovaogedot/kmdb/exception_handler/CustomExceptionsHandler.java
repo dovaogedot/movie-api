@@ -11,7 +11,7 @@ import com.dovaogedot.kmdb.exception.RelationExistsException;
 import com.dovaogedot.kmdb.exception.ResourceNotFoundException;
 
 /**
- * Handles errors
+ * Handles custom exceptions.
  */
 @RestControllerAdvice
 public class CustomExceptionsHandler {
@@ -60,4 +60,5 @@ public class CustomExceptionsHandler {
 
         return ResponseEntity.of(problem).build();
     }
+    
 }

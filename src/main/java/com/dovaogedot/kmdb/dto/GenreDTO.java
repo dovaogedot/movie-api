@@ -9,35 +9,49 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * DTOs for {@link Genre}.
+ */
 public class GenreDTO {
+
+    /**
+     * DTO for presenting {@link Genre} objects.
+     */
     @Getter
     @Setter
     public static class GenreGet {
-        public long id;
-        public String name;
-        public List<String> movies;
+        long id;
+        String name;
+        List<String> movies;
     }
 
+    /**
+     * DTO for creating {@link Genre} objects.
+     */
     @Getter
     @Setter
     @NoArgsConstructor
     public static class GenreCreate {
         @Null(message = "id must not be provided")
-        public Long id;
+        Long id;
 
         @NotBlank
-        public String name;
+        String name;
 
         public GenreCreate(String name) {
             this.name = name;
         }
     }
 
+    /**
+     * DTO for updating {@link Genre} objects.
+     */
     public static class GenreUpdate {
         @Null(message = "id must not be provided")
-        public Long id;
+        Long id;
         
         @Pattern(regexp = "^.*\\S.*$", message = "must contain at least one non-whitespace character")
-        public String name;
+        String name;
     }
+
 }
