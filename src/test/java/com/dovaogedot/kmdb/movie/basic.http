@@ -19,7 +19,7 @@ GET {{baseurl}}
 
 
 ###
-GET {{baseurl}}?page=a&size=s&sort=releaseYear,desc
+GET {{baseurl}}?page=2&size=2
 
 
 ###
