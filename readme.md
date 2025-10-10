@@ -15,37 +15,36 @@ The project is built using Spring Boot and JPA. It uses SQLite database for deve
 
 ### Project structure
 ```hs
-src/main/
-├── java/com/dovaogedot/kmdb
-│   ├── controller             -- handling HTTP requests
-│   │   ├── BaseController        -- common basic requests (post, get, getAll, patch, delete)
-│   │   └── ...
-│   ├── dto                    -- data transfer objects for POST, GET and PATCH methods
-│   │   ├── CollectionMutation    -- operations on collections in PATCH requests (see usage below)
-│   │   └── ...
-│   ├── exception              -- custom exceptions
-│   │   └── ...
-│   ├── exception_handler      -- handlers for both custom and built-in exceptions
-│   │   └── ...
-│   ├── mapping                -- mapping classes between DTOs and entities
-│   │   ├── fetcher               -- for attaching entities to objects mapped from DTOs
-│   │   │   └── ...
-│   │   ├── impl                  -- mapper implementations using MapStruct
-│   │   ├── BaseMapper            -- base interface for mappers
-│   │   └── ...
-│   ├── model                  -- entities representing the database schema
-│   │   ├── BaseEntity            -- base class for all entities
-│   │   └── ...
-│   ├── repository             -- repositories for accessing data in the database
-│   │   ├── BaseRepository        -- base repository
-│   │   └── ...
-│   └── service                -- service layer providing business logic
-│       ├── BaseService           -- base service with common methods
-│       ├── impl                  -- service implementations
-│       └── ...
-└── test/java/com/dovaogedot/kmdb
-    ├── postman.json           -- postman collection for API testing in Postman
-    └── ...                    -- .http files for API testing in VSCode REST Client
+── src/main/java/com/dovaogedot/kmdb
+   ├── controller             -- handling HTTP requests
+   │   ├── BaseController        -- common basic requests (post, get, getAll, patch, delete)
+   │   └── ...
+   ├── dto                    -- data transfer objects for POST, GET and PATCH methods
+   │   ├── CollectionMutation    -- operations on collections in PATCH requests (see usage below)
+   │   └── ...
+   ├── exception              -- custom exceptions
+   │   └── ...
+   ├── exception_handler      -- handlers for both custom and built-in exceptions
+   │   └── ...
+   ├── mapping                -- mapping classes between DTOs and entities
+   │   ├── fetcher               -- for attaching entities to objects mapped from DTOs
+   │   │   └── ...
+   │   ├── impl                  -- mapper implementations using MapStruct
+   │   ├── BaseMapper            -- base interface for mappers
+   │   └── ...
+   ├── model                  -- entities representing the database schema
+   │   ├── BaseEntity            -- base class for all entities
+   │   └── ...
+   ├── repository             -- repositories for accessing data in the database
+   │   ├── BaseRepository        -- base repository
+   │   └── ...
+   └── service                -- service layer providing business logic
+       ├── BaseService           -- base service with common methods
+       ├── impl                  -- service implementations
+       └── ...
+── src/main/test/java/com/dovaogedot/kmdb
+   ├── Postman.json           -- postman collection for API testing in Postman
+   └── ...                    -- .http files for API testing in VSCode REST Client
 ```
 
 ## Requirements
