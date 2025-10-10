@@ -63,39 +63,39 @@ mvn spring-boot:run
 ### Common endpoints
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST   | `/api/{entity}`      | Creates a new entity |
-| GET    | `/api/{entity}`      | Retrieves all entities |
-| GET    | `/api/{entity}/{id}` | Retrieves an entity by ID |
-| PATCH  | `/api/{entity}/{id}` | Updates an entity by ID (see specifics below) |
-| DELETE | `/api/{entity}/{id}` | Deletes an entity by ID |
+| **POST**   | `/api/{entity}`      | Creates a new entity |
+| **GET**    | `/api/{entity}`      | Retrieves all entities |
+| **GET**    | `/api/{entity}/{id}` | Retrieves an entity by ID |
+| **PATCH**  | `/api/{entity}/{id}` | Updates an entity by ID |
+| **DELETE** | `/api/{entity}/{id}` | Deletes an entity by ID |
 
 ### Actor endpoint
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET    | `/api/actors?name={name}`   | Finds actors by name (exact match, case insensitive) |
-| GET    | `/api/actors?search={text}` | Finds actors by name (partial match, case insensitive) |
+| **GET**    | `/api/actors?name={name}`   | Finds actors by name (exact match, case insensitive) |
+| **GET**    | `/api/actors?search={text}` | Finds actors by name (partial match, case insensitive) |
 
 ### Movie endpoint
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET    | `/api/movies?genre={genreId}`      | Finds movies by genre |
-| GET    | `/api/movies?year={releaseYear}`   | Finds movies by release year |
-| GET    | `/api/movies?actor={actorId}`      | Finds movies by actor |
-| GET    | `/api/movies/{id}/actors`          | Retrieves list of actors in movie |
-| GET    | `/api/movies/search?title={title}` | Finds movies by title (partial match, case insensitive) |
+| **GET**    | `/api/movies?genre={genreId}`      | Finds movies by genre |
+| **GET**    | `/api/movies?year={releaseYear}`   | Finds movies by release year |
+| **GET**    | `/api/movies?actor={actorId}`      | Finds movies by actor |
+| **GET**    | `/api/movies/{id}/actors`          | Retrieves list of actors in movie |
+| **GET**    | `/api/movies/search?title={title}` | Finds movies by title (partial match, case insensitive) |
 
 ## Payload examples
 ### Genre
 ```json
 {
-    "name": "Fantasy"          // not blank string
+    "name": "Fantasy"          // non blank string
 }
 ```
 
 ### Actor
 ```json
 {
-    "name": "Ryan Gosling",    // not blank string
+    "name": "Ryan Gosling",    // non blank string
     "birthDate": "1980-11-12"  // in YYYY-MM-DD format
 }
 ```
@@ -103,8 +103,28 @@ mvn spring-boot:run
 ### Movie
 ```json
 {
-    "title": "Drive",          // not blank string
+    "title": "Drive",          // non blank string
     "releaseYear": 2011,       // positive integer
-    "duration": 100            // positive integer (minutes)
+    "duration": 100,           // positive integer (minutes)
+    "genres": [1, 3, 5],       // IDs of genres
+    "actors": [2, 4, 6]        // IDs of actors
+}
+```
+
+## Updating Movie
+Movie has 2 related entities that can be updated: `Genres` and `Actors`. Updating a relation consists of series of operations: `clear`, `add`, `remove`, `xor`. Each operation has `op` field and `ids` array (except `clear`). Operations are applied in order.
+
+Example `PATCH /api/movies/1`:
+```json
+{
+    "title": "Interstellar 2",
+    "genres": [
+        { "op": "clear" },                  // removes all
+        { "op": "add", "ids": [5, 6, 7] },  // adds 1, 2, 3
+        { "op": "clear" },                  // removes all
+        { "op": "add", "ids": [1, 2, 3] },  // adds 1, 2, 3
+        { "op": "remove", "ids": [3] },     // removes 3
+        { "op": "xor", "ids": [2] }         // removes all except 2
+    ]
 }
 ```
