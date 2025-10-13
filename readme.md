@@ -4,7 +4,6 @@ Provides a RESTful API for managing a movie database. Includes endpoints for cre
 ## Project overview
 The project is built using Spring Boot and JPA. It uses SQLite database for development purposes. The API follows the CRUD principles and provides pagination and sorting capabilities.
 
-
 ### Libraries used
 - Spring Boot
     - Data Jpa
@@ -12,6 +11,9 @@ The project is built using Spring Boot and JPA. It uses SQLite database for deve
     - Validation
 - Lombok
 - MapStruct
+
+### Features
+- Rate limiting
 
 ### Project structure
 ```hs
