@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -23,15 +22,10 @@ public class ValidationExceptionsHandler {
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<String> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
-        var errors = ex.getAllErrors().stream()
-                .map(e -> switch (e) {
-                    case FieldError fe -> new InvalidPropertyException(
-                            fe.getField(),
-                            fe.getDefaultMessage());
-                    default -> new InvalidPropertyException(
-                            e.getObjectName(),
-                            e.getDefaultMessage());
-                })
+        var errors = ex.getFieldErrors().stream()
+                .map(e -> new InvalidPropertyException(
+                        e.getField(),
+                        e.getDefaultMessage()))
                 .toList();
 
         var problem = ProblemDetail.forStatusAndDetail(
