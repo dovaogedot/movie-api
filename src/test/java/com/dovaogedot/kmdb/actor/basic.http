@@ -1,4 +1,7 @@
 @baseurl = http://localhost:8080/api/actors
+@user_credentials = user:password
+@admin_credentials = admin:password
+@authorization_header = Basic {{admin_credentials}}
 
 
 POST {{baseurl}}
@@ -12,7 +15,7 @@ Content-Type: application/json
 
 ###
 GET {{baseurl}}
-
+Authorization: {{authorization_header}}
 
 ###
 GET {{baseurl}}/24

@@ -1,8 +1,12 @@
 @baseurl = http://localhost:8080/api/fill
-
+@user_credentials = user:password
+@admin_credentials = admin:password
+@authorization_header = Basic {{user_credentials}}
 
 POST {{baseurl}}
+Authorization: {{authorization_header}}
 ###
 
 DELETE {{baseurl}}
+Authorization: {{authorization_header}}
 ###

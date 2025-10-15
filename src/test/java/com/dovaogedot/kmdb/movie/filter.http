@@ -1,13 +1,18 @@
 @baseurl = http://localhost:8080/api/movies
-
+@user_credentials = user:password
+@admin_credentials = admin:password
+@authorization_header = Basic {{user_credentials}}
 
 ###
 GET {{baseurl}}?genre=3
+Authorization: {{authorization_header}}
 
 
 ###
 GET {{baseurl}}?actor=3
+Authorization: {{authorization_header}}
 
 
 ###
 GET {{baseurl}}?year=2021
+Authorization: {{authorization_header}}

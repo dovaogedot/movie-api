@@ -13,6 +13,7 @@ The project is built using Spring Boot and JPA. It uses SQLite database for deve
 - MapStruct
 
 ### Features
+- Basic authentication
 - Rate limiting
 - Swagger UI
 

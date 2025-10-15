@@ -1,8 +1,11 @@
 @baseurl = http://localhost:8080/api/movies
-
+@user_credentials = user:password
+@admin_credentials = admin:password
+@authorization_header = Basic {{user_credentials}}
 
 ###
 POST {{baseurl}}
+Authorization: {{authorization_header}}
 Content-Type: application/json
 
 {
@@ -16,18 +19,21 @@ Content-Type: application/json
 
 ###
 GET {{baseurl}}
-
+Authorization: {{authorization_header}}
 
 ###
 GET {{baseurl}}?page=2&size=4&sort=title
+Authorization: {{authorization_header}}
 
 
 ###
 GET {{baseurl}}/34
+Authorization: {{authorization_header}}
 
 
 ###
 PATCH {{baseurl}}/34
+Authorization: {{authorization_header}}
 Content-Type: application/json
 
 {
@@ -39,19 +45,13 @@ Content-Type: application/json
 
 
 ###
-DELETE {{baseurl}}/4
+DELETE {{baseurl}}/3
+Authorization: {{authorization_header}}
 
 ###
 DELETE {{baseurl}}/12?force=true
-
-
-###
-GET {{baseurl}}/7/genres
-
+Authorization: {{authorization_header}}
 
 ###
-GET {{baseurl}}/5/actors
-
-
-###
-GET {{baseurl}}/search?title=guy
+GET {{baseurl}}/search?title=ar
+Authorization: {{authorization_header}}
