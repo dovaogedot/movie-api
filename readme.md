@@ -132,7 +132,7 @@ Example `PATCH /api/movies/1`:
     "title": "Interstellar 2",
     "genres": [
         { "op": "clear" },                  // removes all
-        { "op": "add", "ids": [5, 6, 7] },  // adds 1, 2, 3
+        { "op": "add", "ids": [5, 6, 7] },  // adds 5, 6, 7
         { "op": "clear" },                  // removes all
         { "op": "add", "ids": [1, 2, 3] },  // adds 1, 2, 3
         { "op": "remove", "ids": [3] },     // removes 3
