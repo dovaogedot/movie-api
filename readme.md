@@ -66,7 +66,7 @@ Unlike **Gradle**, requires **Maven** to be installed in your system.
 mvn spring-boot:run
 ```
 ## Endpoints
-### Common endpoints
+### Common
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | **POST**   | `/api/{entity}`      | Creates a new entity |
@@ -75,13 +75,13 @@ mvn spring-boot:run
 | **PATCH**  | `/api/{entity}/{id}` | Updates an entity by ID |
 | **DELETE** | `/api/{entity}/{id}` | Deletes an entity by ID |
 
-### Actor endpoint
+### Actor
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | **GET**    | `/api/actors?name={name}`   | Finds actors by name (exact match, case insensitive) |
 | **GET**    | `/api/actors?search={text}` | Finds actors by name (partial match, case insensitive) |
 
-### Movie endpoint
+### Movie
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | **GET**    | `/api/movies?genre={genreId}`      | Finds movies by genre |
@@ -89,6 +89,12 @@ mvn spring-boot:run
 | **GET**    | `/api/movies?actor={actorId}`      | Finds movies by actor |
 | **GET**    | `/api/movies/{id}/actors`          | Retrieves list of actors in movie |
 | **GET**    | `/api/movies/search?title={title}` | Finds movies by title (partial match, case insensitive) |
+
+### Fill
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| **POST**    | `/api/fill`   | Creates a bunch of actors, genres, movies and associates them |
+| **DELETE**  | `/api/delete` | Deletes everything |
 
 ## Payload examples
 ### Genre
