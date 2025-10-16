@@ -2,6 +2,7 @@ package com.dovaogedot.kmdb.configuration.auth;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -37,10 +38,11 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(authz -> authz
-                .requestMatchers("/api/genres/**").permitAll()
-                .requestMatchers("/api/actors/**").permitAll()
-                .requestMatchers("/api/movies/**").hasAnyRole("USER", "ADMIN")
                 .requestMatchers("/api/fill/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST).hasAnyRole("USER", "ADMIN")
+                .requestMatchers(HttpMethod.PATCH).hasAnyRole("USER", "ADMIN")
+                .requestMatchers(HttpMethod.DELETE).hasAnyRole("USER", "ADMIN")
+                .requestMatchers(HttpMethod.GET).permitAll()
                 .anyRequest().authenticated()
             )
             .httpBasic(Customizer.withDefaults());

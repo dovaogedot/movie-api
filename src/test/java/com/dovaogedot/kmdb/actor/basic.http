@@ -1,14 +1,15 @@
 @baseurl = http://localhost:8080/api/actors
 @user_credentials = user:password
 @admin_credentials = admin:password
-@authorization_header = Basic {{admin_credentials}}
+@authorization_header = Basic {{user_credentials}}
 
 
 POST {{baseurl}}
+Authorization: {{authorization_header}}
 Content-Type: application/json
 
 {
-    "name": "",
+    "name": "22aa",
     "birthDate": "2992-11-22"
 }
 
