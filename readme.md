@@ -109,8 +109,8 @@ mvn spring-boot:run
 ### Fill
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| **POST**    | `/api/fill`   | Creates a bunch of actors, genres, movies and associates them |
-| **DELETE**  | `/api/delete` | Deletes everything                                            |
+| **POST**    | `/api/fill` | Creates a bunch of actors, genres, movies and associates them |
+| **DELETE**  | `/api/fill` | Deletes everything                                            |
 
 
 ## Permissions

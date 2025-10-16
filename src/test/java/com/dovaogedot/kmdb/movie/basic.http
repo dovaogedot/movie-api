@@ -32,6 +32,11 @@ Authorization: {{authorization_header}}
 
 
 ###
+GET {{baseurl}}/12/actors
+Authorization: {{authorization_header}}
+
+
+###
 PATCH {{baseurl}}/34
 Authorization: {{authorization_header}}
 Content-Type: application/json
