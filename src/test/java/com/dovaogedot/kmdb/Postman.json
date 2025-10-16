@@ -54,16 +54,9 @@
 				},
 				{
 					"name": "/genres/{id}",
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Dark Fantasy\"\r\n}"
-						},
 						"url": {
 							"raw": "{{base_url}}/{{entity}}/2",
 							"host": [
@@ -109,10 +102,6 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Romance\"\r\n}"
-						},
 						"url": {
 							"raw": "{{base_url}}/{{entity}}/2",
 							"host": [
@@ -200,16 +189,9 @@
 				},
 				{
 					"name": "/actors/{id}",
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Dark Fantasy\"\r\n}"
-						},
 						"url": {
 							"raw": "{{base_url}}/{{entity}}/2",
 							"host": [
@@ -251,6 +233,24 @@
 					"response": []
 				},
 				{
+					"name": "/actors/{id}",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/{{entity}}/2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{entity}}",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "/actors?name={name}",
 					"request": {
 						"method": "GET",
@@ -268,28 +268,6 @@
 									"key": "name",
 									"value": "matt damon"
 								}
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "/actors/{id}",
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Romance\"\r\n}"
-						},
-						"url": {
-							"raw": "{{base_url}}/{{entity}}/2",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"{{entity}}",
-								"2"
 							]
 						}
 					},
@@ -393,16 +371,9 @@
 				},
 				{
 					"name": "/movies/{id}",
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Dark Fantasy\"\r\n}"
-						},
 						"url": {
 							"raw": "{{base_url}}/{{entity}}/36",
 							"host": [
@@ -448,10 +419,6 @@
 					"request": {
 						"method": "DELETE",
 						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"name\": \"Romance\"\r\n}"
-						},
 						"url": {
 							"raw": "{{base_url}}/{{entity}}/36?force=true",
 							"host": [
@@ -610,34 +577,113 @@
 			]
 		},
 		{
-			"name": "/actors?name={name}",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "{{base_url}}/{{entity}}?name=matt damon",
-					"host": [
-						"{{base_url}}"
-					],
-					"path": [
-						"{{entity}}"
-					],
-					"query": [
-						{
-							"key": "name",
-							"value": "matt damon"
+			"name": "Fill",
+			"item": [
+				{
+					"name": "/fill",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/{{entity}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{entity}}"
+							]
 						}
-					]
+					},
+					"response": []
+				},
+				{
+					"name": "/fill",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/{{entity}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{entity}}"
+							]
+						}
+					},
+					"response": []
 				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							"pm.globals.set('entity', 'fill'); \r",
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "password",
+				"value": "password",
+				"type": "string"
 			},
-			"response": []
+			{
+				"key": "username",
+				"value": "admin",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
 		}
 	],
 	"variable": [
 		{
 			"key": "base_url",
-			"value": "",
-			"type": "default"
+			"value": ""
 		}
 	]
 }
