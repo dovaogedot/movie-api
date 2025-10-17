@@ -23,7 +23,7 @@ public class GenreServiceImpl extends BaseServiceImpl<Genre, GenreCreate, GenreG
         implements GenreService {
 
     @Autowired
-    private GenreRepository genrereRepository;
+    private GenreRepository genreRepository;
 
     @Autowired
     private GenreMapperImpl genreMapper;
@@ -45,7 +45,7 @@ public class GenreServiceImpl extends BaseServiceImpl<Genre, GenreCreate, GenreG
 
     @Override
     public GenreGet findByName(String name) {
-        return genrereRepository.findByNameIgnoreCase(name)
+        return genreRepository.findByNameIgnoreCase(name)
                 .map(genreMapper::toDto)
                 .orElseThrow(() -> new ResourceNotFoundException("Could not find genre with name '" + name + "'"));
     }
