@@ -18,6 +18,11 @@ GET {{baseurl}}
 ###
 GET {{baseurl}}/11
 
+
+###
+GET {{baseurl}}?name=Sci-Fi
+
+
 ###
 PATCH {{baseurl}}/11
 Content-Type: application/json

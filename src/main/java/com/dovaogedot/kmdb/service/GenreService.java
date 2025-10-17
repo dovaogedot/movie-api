@@ -9,4 +9,13 @@ import com.dovaogedot.kmdb.model.Genre;
  * Service for managing {@link Genre} entities.
  */
 public interface GenreService extends BaseService<GenreCreate, GenreGet, GenreUpdate> {
+
+    /**
+     * Finds all genres with given name.
+     * 
+     * @param name genre's name
+     * @return page of genres
+     */
+    GenreGet findByName(String name);
+
 }

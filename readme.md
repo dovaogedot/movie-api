@@ -89,6 +89,12 @@ mvn spring-boot:run
 | **DELETE** | `/api/{entity}/{id}` | Deletes an entity by ID   |
 
 
+### Genre
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| **GET**    | `/api/genres?name={name}`   | Finds genres by name (exact match, case insensitive)   |
+
+
 ### Actor
 | Method | Endpoint | Description |
 |--------|----------|-------------|

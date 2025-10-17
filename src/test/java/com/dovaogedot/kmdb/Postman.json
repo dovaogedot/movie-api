@@ -114,6 +114,29 @@
 						}
 					},
 					"response": []
+				},
+                {
+					"name": "/genres?name={name}",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/{{entity}}?name=Sci-Fi",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"{{entity}}"
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "Sci-Fi"
+								}
+							]
+						}
+					},
+					"response": []
 				}
 			],
 			"event": [

@@ -23,6 +23,6 @@ public interface GenreRepository extends BaseRepository<Genre> {
      * @param name genre's name
      * @return maybe genre
      */
-    public Optional<Genre> findByName(String name);
+    public Optional<Genre> findByNameIgnoreCase(String name);
 
 }
